@@ -1,0 +1,1887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="description" content="Claude Code Guide — A real learning guide for AI-powered development">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Claude Code">
+<title>Claude Code Guide</title>
+<link rel="manifest" href="#" id="manifest-link">
+<style>
+:root {
+  --font-display: 'DM Mono', 'Courier New', monospace;
+  --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 21px;
+  --sp1: 8px; --sp2: 16px; --sp3: 24px; --sp4: 32px; --sp5: 40px; --sp6: 48px;
+  --bg: #0a0a0f;
+  --surface: #13131e;
+  --surface2: #1c1c2e;
+  --border: #2e2e48;
+  --border2: #42426a;
+  --text-primary: #f2f2ff;
+  --text-secondary: #c0c0e8;
+  --text-muted: #9898c8;
+  --accent: #8b9fff;
+  --accent2: #b89dfc;
+  --accent3: #3ee8a8;
+  --accent4: #f87ec8;
+  --accent5: #ffaa60;
+  --glow: rgba(139,159,255,0.22);
+  --glow2: rgba(184,157,252,0.14);
+  --nav-h: 64px;
+  --r-sm: 6px; --r-md: 10px; --r-lg: 16px;
+}
+[data-theme="light"] {
+  --bg: #f4f4fc; --surface: #ffffff; --surface2: #eaeaf6;
+  --border: #d0d0ec; --border2: #ababcc;
+  --text-primary: #08081a; --text-secondary: #2e2e58; --text-muted: #545478;
+  --accent: #3a46d6; --accent2: #6b28d4; --accent3: #0a7a52;
+  --accent4: #b81a66; --accent5: #c44a00;
+  --glow: rgba(58,70,214,0.14); --glow2: rgba(107,40,212,0.10);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font-body);font-size:var(--text-base);color:var(--text-primary);background:var(--bg);min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:3px;border-radius:var(--r-sm)}
+#app{display:flex;flex-direction:column;min-height:100dvh;max-width:680px;margin:0 auto;position:relative}
+main{flex:1;overflow-y:auto;padding-bottom:calc(var(--nav-h) + 24px)}
+.page{display:none;animation:fadeIn 0.2s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* STICKY HEADER */
+.sticky-header{position:sticky;top:0;z-index:40;border-bottom:1px solid var(--border);padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:16px;backdrop-filter:blur(12px);background:rgba(10,10,15,0.94)}
+[data-theme="light"] .sticky-header{background:rgba(244,244,252,0.94)}
+.sticky-header h1{font-family:var(--font-display);font-size:var(--text-base);font-weight:700;color:var(--text-primary);letter-spacing:-0.3px}
+.badge{font-family:var(--font-display);font-size:var(--text-xs);color:var(--accent);background:var(--glow);padding:3px 10px;border-radius:20px;border:1px solid rgba(139,159,255,0.3)}
+
+/* BOTTOM NAV */
+#bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:680px;height:var(--nav-h);background:var(--surface);border-top:1px solid var(--border);display:flex;z-index:100;padding-bottom:env(safe-area-inset-bottom,0)}
+.nav-btn{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:44px;cursor:pointer;background:none;border:none;padding:8px 4px;position:relative;color:var(--text-secondary);transition:color 0.18s;font-family:var(--font-body)}
+.nav-btn::before{content:'';position:absolute;top:0;left:20%;right:20%;height:2px;background:var(--accent);border-radius:0 0 3px 3px;opacity:0;transition:opacity 0.18s}
+.nav-icon-wrap{width:32px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:background 0.18s,transform 0.14s}
+.nav-btn.active{color:var(--accent)}
+.nav-btn.active::before{opacity:1}
+.nav-btn.active .nav-icon-wrap{background:var(--glow);transform:scale(1.05)}
+.nav-label{font-size:var(--text-xs);font-weight:500;letter-spacing:0.2px;line-height:1}
+.nav-icon{width:18px;height:18px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:var(--sp2)}
+.card+.card{margin-top:var(--sp2)}
+
+/* SECTION */
+.section{padding:var(--sp2)}
+.section+.section{padding-top:0}
+.section-title{font-family:var(--font-display);font-size:var(--text-xs);font-weight:700;color:var(--text-secondary);letter-spacing:1px;text-transform:uppercase;margin-bottom:var(--sp1)}
+
+/* HOME HERO */
+.hero{padding:24px 16px 16px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;right:-40px;width:220px;height:220px;background:radial-gradient(circle,var(--glow2) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-family:var(--font-display);font-size:var(--text-xs);color:var(--accent);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px}
+.hero-title{font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;line-height:1.3;color:var(--text-primary);margin-bottom:8px}
+.hero-title span{color:var(--accent)}
+.hero-sub{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.65;max-width:400px}
+
+/* PROGRESS */
+.progress-container{margin:16px 16px 0}
+.progress-label{display:flex;justify-content:space-between;align-items:center;font-size:var(--text-xs);color:var(--text-secondary);margin-bottom:6px;font-family:var(--font-display)}
+.progress-bar-wrap{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:3px;transition:width 0.5s ease}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 16px 16px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);padding:16px 8px;text-align:center}
+.stat-val{font-family:var(--font-display);font-size:var(--text-lg);font-weight:700;color:var(--text-primary);line-height:1.1}
+.stat-val.c-accent{color:var(--accent)}
+.stat-val.c-green{color:var(--accent3)}
+.stat-val.c-pink{color:var(--accent4)}
+.stat-lbl{font-size:var(--text-xs);color:var(--text-secondary);margin-top:3px}
+
+/* MODULE ROW */
+.module-row{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:16px;padding:14px 16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);cursor:pointer;transition:border-color 0.18s,background 0.18s;min-height:44px;color:inherit;width:100%;text-align:left;font-family:var(--font-body);border-bottom:1px solid var(--border)}
+.module-row:hover{border-color:var(--accent);background:var(--surface2)}
+.module-row+.module-row{margin-top:8px}
+.mod-icon{width:40px;height:40px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.mod-name{font-size:var(--text-sm);font-weight:600;color:var(--text-primary);line-height:1.3}
+.mod-desc{font-size:var(--text-xs);color:var(--text-secondary);margin-top:2px}
+.mod-status{font-size:var(--text-xs);font-family:var(--font-display);padding:4px 10px;border-radius:12px;white-space:nowrap;flex-shrink:0}
+.status-done{background:rgba(62,232,168,0.14);color:#3ee8a8;border:1px solid rgba(62,232,168,0.3)}
+.status-active{background:var(--glow);color:var(--accent);border:1px solid rgba(139,159,255,0.3)}
+.status-locked{background:var(--surface2);color:var(--text-secondary);border:1px solid var(--border)}
+
+/* LEARN ACCORDION */
+.learn-modules{padding:16px;display:flex;flex-direction:column;gap:8px}
+.module-accordion{border:1px solid var(--border);border-radius:var(--r-lg);background:var(--surface);overflow:hidden;transition:border-color 0.2s}
+.module-accordion.completed{border-color:rgba(62,232,168,0.4)}
+.module-accordion.active-module{border-color:var(--accent);box-shadow:0 0 0 1px var(--glow)}
+.module-header{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:16px;padding:16px;cursor:pointer;min-height:56px;background:none;border:none;width:100%;text-align:left;color:inherit;font-family:var(--font-body);transition:background 0.15s}
+.module-header:hover{background:var(--surface2)}
+.mod-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:var(--text-xs);font-weight:700;flex-shrink:0;border:2px solid var(--border);color:var(--text-secondary);transition:all 0.2s}
+.module-accordion.completed .mod-num{background:rgba(62,232,168,0.15);border-color:#3ee8a8;color:#3ee8a8}
+.module-accordion.active-module .mod-num{background:var(--glow);border-color:var(--accent);color:var(--accent)}
+.mod-header-title{font-size:var(--text-base);font-weight:600;color:var(--text-primary);line-height:1.2}
+.mod-header-sub{font-size:var(--text-xs);color:var(--text-secondary);margin-top:2px}
+.chevron{width:20px;height:20px;color:var(--text-secondary);transition:transform 0.25s;flex-shrink:0}
+.module-header[aria-expanded="true"] .chevron{transform:rotate(180deg)}
+.module-body{display:none;border-top:1px solid var(--border)}
+.module-body.open{display:block}
+
+/* CONCEPT CARDS inside modules */
+.concept-strip{padding:16px 16px 8px;display:flex;flex-direction:column;gap:8px}
+.concept-card{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r-md);overflow:hidden}
+.concept-card-header{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:44px;background:none;border:none;width:100%;text-align:left;font-family:var(--font-body);color:inherit;transition:background 0.15s}
+.concept-card-header:hover{background:rgba(255,255,255,0.04)}
+.concept-icon{font-size:16px;flex-shrink:0;width:28px;height:28px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.concept-card-title{font-size:var(--text-sm);font-weight:600;color:var(--text-primary);flex:1}
+.concept-card-body{display:none;padding:0 14px 14px}
+.concept-card-body.open{display:block}
+.concept-text{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.7;margin-bottom:12px}
+.concept-key{font-family:var(--font-display);font-size:var(--text-xs);color:var(--accent3);background:rgba(62,232,168,0.08);border:1px solid rgba(62,232,168,0.2);border-radius:var(--r-sm);padding:10px 12px;line-height:1.6;margin-bottom:10px;display:block}
+
+/* BEFORE/AFTER */
+.ba-wrap{margin:8px 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ba-block{border-radius:var(--r-sm);padding:10px 12px;font-family:var(--font-display);font-size:var(--text-xs);line-height:1.6}
+.ba-before{background:rgba(248,126,200,0.08);border:1px solid rgba(248,126,200,0.25);color:var(--text-secondary)}
+.ba-after{background:rgba(62,232,168,0.08);border:1px solid rgba(62,232,168,0.25);color:var(--text-secondary)}
+.ba-label{font-size:var(--text-xs);font-weight:700;margin-bottom:6px;display:block}
+.ba-label.bad{color:var(--accent4)}
+.ba-label.good{color:var(--accent3)}
+.ba-annotation{font-size:var(--text-xs);color:var(--text-secondary);line-height:1.6;margin-top:8px;padding:8px 10px;background:var(--surface);border-radius:var(--r-sm);border-left:2px solid var(--accent)}
+
+/* LESSON LIST */
+.lesson-list{padding:8px 16px 16px}
+.lesson-item{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:10px 8px;border-radius:var(--r-sm);cursor:pointer;min-height:44px;transition:background 0.15s;border:none;background:none;width:100%;text-align:left;color:inherit;font-family:var(--font-body)}
+.lesson-item:hover{background:var(--surface2)}
+.lesson-check{width:22px;height:22px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.2s}
+.lesson-check.done{background:#3ee8a8;border-color:#3ee8a8;color:#08081a}
+.lesson-title{font-size:var(--text-sm);color:var(--text-primary);line-height:1.4}
+.lesson-title.done{color:var(--text-muted);text-decoration:line-through}
+.lesson-type{font-family:var(--font-display);font-size:var(--text-xs);color:var(--text-secondary);padding:3px 8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border2);white-space:nowrap}
+
+.module-complete-btn{margin:0 16px 16px;width:calc(100% - 32px);padding:12px;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--glow);color:var(--accent);font-family:var(--font-display);font-size:var(--text-sm);font-weight:600;cursor:pointer;min-height:44px;transition:all 0.18s;letter-spacing:0.3px}
+.module-complete-btn:hover{background:var(--accent);color:white}
+.module-complete-btn.done{border-color:#3ee8a8;background:rgba(62,232,168,0.12);color:#3ee8a8}
+.tag-row{display:flex;flex-wrap:wrap;gap:8px;padding:16px 16px 0}
+.tag{font-family:var(--font-display);font-size:var(--text-xs);padding:4px 10px;border-radius:12px;border:1px solid var(--border2);color:var(--text-secondary);background:var(--surface2)}
+
+/* LESSON DETAIL SCREEN */
+#lesson-screen{position:fixed;inset:0;z-index:150;background:var(--bg);display:none;flex-direction:column;max-width:680px;margin:0 auto}
+#lesson-screen.open{display:flex}
+.lesson-screen-header{padding:16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:16px;background:var(--surface);flex-shrink:0}
+.back-btn{width:36px;height:36px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;color:var(--text-primary);transition:all 0.15s;font-size:18px}
+.back-btn:hover{background:var(--accent);color:white;border-color:var(--accent)}
+.lesson-screen-title{font-family:var(--font-display);font-size:var(--text-sm);font-weight:700;color:var(--text-primary);flex:1;line-height:1.3}
+.lesson-screen-body{flex:1;overflow-y:auto;padding:24px 16px 40px}
+.lesson-section{margin-bottom:24px}
+.lesson-section-label{font-family:var(--font-display);font-size:var(--text-xs);font-weight:700;color:var(--accent);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.lesson-section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.lesson-explainer{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.75;margin-bottom:12px}
+.lesson-explainer strong{color:var(--text-primary);font-weight:600}
+.highlight-box{background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r-md);padding:14px 16px;margin:12px 0}
+.highlight-box.tip{border-left:3px solid var(--accent5);background:rgba(255,170,96,0.06)}
+.highlight-box.warning{border-left:3px solid var(--accent4);background:rgba(248,126,200,0.06)}
+.highlight-box.success{border-left:3px solid var(--accent3);background:rgba(62,232,168,0.06)}
+.highlight-box.info{border-left:3px solid var(--accent);background:rgba(139,159,255,0.06)}
+.highlight-title{font-family:var(--font-display);font-size:var(--text-xs);font-weight:700;margin-bottom:6px}
+.highlight-title.tip{color:var(--accent5)}
+.highlight-title.warning{color:var(--accent4)}
+.highlight-title.success{color:var(--accent3)}
+.highlight-title.info{color:var(--accent)}
+.highlight-text{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.65}
+.code-lesson{background:#0d0d18;border:1px solid var(--border2);border-radius:var(--r-md);padding:14px 16px;font-family:var(--font-display);font-size:var(--text-xs);color:#d0d0f0;line-height:1.8;position:relative;margin:10px 0}
+.code-lesson .cl-label{font-size:var(--text-xs);font-weight:700;color:var(--accent);margin-bottom:8px;display:block;letter-spacing:0.5px}
+.code-lesson .cl-comment{color:#6878cc}
+.code-lesson .cl-key{color:var(--accent5)}
+.code-lesson .cl-val{color:var(--accent3)}
+.code-lesson .copy-btn{position:absolute;top:10px;right:10px}
+.step-list{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.step-item{display:flex;gap:12px;align-items:flex-start}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--glow);border:1px solid rgba(139,159,255,0.4);color:var(--accent);font-family:var(--font-display);font-size:var(--text-xs);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.step-text{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.65}
+.step-text strong{color:var(--text-primary)}
+.ba-full{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.ba-full .ba-block{padding:14px 16px}
+.lesson-complete-bar{padding:16px;border-top:1px solid var(--border);background:var(--surface);flex-shrink:0;display:flex;gap:10px}
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 16px;background:var(--accent);color:white;border:none;border-radius:var(--r-md);font-family:var(--font-display);font-size:var(--text-sm);font-weight:600;cursor:pointer;min-height:44px;transition:all 0.18s;letter-spacing:0.3px;flex:1}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px)}
+.btn-outline{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px 16px;background:none;color:var(--accent);border:1px solid var(--accent);border-radius:var(--r-md);font-family:var(--font-display);font-size:var(--text-sm);font-weight:600;cursor:pointer;min-height:44px;transition:all 0.18s;letter-spacing:0.3px;flex:1}
+.btn-outline:hover{background:var(--glow)}
+
+/* TABS */
+.tabs{display:flex;border-bottom:1px solid var(--border);padding:0 16px;overflow-x:auto;background:var(--bg);position:sticky;top:0;z-index:20}
+.tab-btn{padding:14px 16px 12px;font-size:var(--text-sm);font-weight:600;color:var(--text-secondary);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;min-height:44px;font-family:var(--font-body);transition:color 0.15s,border-color 0.15s}
+.tab-btn.active{color:var(--accent);border-bottom-color:var(--accent)}
+.tab-panel{display:none;padding:16px}
+.tab-panel.active{display:block}
+
+/* PRACTICE */
+.challenge-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px;margin-bottom:16px}
+.diff-badge{display:inline-block;font-family:var(--font-display);font-size:var(--text-xs);padding:3px 10px;border-radius:4px;margin-bottom:10px}
+.diff-easy{background:rgba(62,232,168,0.14);color:#3ee8a8;border:1px solid rgba(62,232,168,0.3)}
+.diff-med{background:rgba(255,170,96,0.14);color:#ffaa60;border:1px solid rgba(255,170,96,0.3)}
+.diff-hard{background:rgba(248,126,200,0.14);color:#f87ec8;border:1px solid rgba(248,126,200,0.3)}
+.challenge-title{font-size:var(--text-base);font-weight:700;color:var(--text-primary);margin-bottom:8px}
+.challenge-desc{font-size:var(--text-sm);color:var(--text-primary);line-height:1.65;margin-bottom:16px}
+.code-block{background:#0d0d18;border:1px solid var(--border2);border-radius:var(--r-sm);padding:14px 16px;font-family:var(--font-display);font-size:var(--text-xs);color:#d0d0f0;line-height:1.7;white-space:pre-wrap;word-break:break-word;margin-bottom:16px;position:relative}
+.code-block .code-label{font-size:var(--text-xs);color:var(--accent);margin-bottom:8px;display:block;font-weight:700}
+.copy-btn{position:absolute;top:10px;right:10px;padding:5px 10px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--r-sm);color:var(--text-secondary);font-family:var(--font-display);font-size:var(--text-xs);cursor:pointer;min-height:28px;transition:all 0.15s}
+.copy-btn:hover{background:var(--accent);color:white;border-color:var(--accent)}
+.copy-btn.copied{background:rgba(62,232,168,0.2);color:#3ee8a8;border-color:#3ee8a8}
+
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:4px}
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:10px 8px;border-radius:var(--r-sm);cursor:pointer;min-height:44px;background:none;border:none;width:100%;text-align:left;font-family:var(--font-body);color:inherit;transition:background 0.15s}
+.check-item:hover{background:var(--surface2)}
+.check-box{width:22px;height:22px;min-width:22px;border-radius:5px;border:2px solid var(--border2);margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0}
+.check-box.checked{background:var(--accent);border-color:var(--accent)}
+.check-text{font-size:var(--text-sm);color:var(--text-primary);line-height:1.5}
+.check-item.checked-item .check-text{color:var(--text-muted);text-decoration:line-through}
+
+/* GLOSSARY */
+.glossary-list{display:flex;flex-direction:column;gap:8px;padding:16px}
+.glossary-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden}
+.glossary-header{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer;min-height:44px;background:none;border:none;width:100%;text-align:left;font-family:var(--font-body);color:inherit;transition:background 0.15s}
+.glossary-header:hover{background:var(--surface2)}
+.glossary-term{font-family:var(--font-display);font-size:var(--text-sm);font-weight:700;color:var(--accent);flex:1}
+.glossary-body{display:none;padding:0 14px 14px;border-top:1px solid var(--border)}
+.glossary-body.open{display:block}
+.glossary-def{font-size:var(--text-sm);color:var(--text-secondary);line-height:1.7;padding-top:12px}
+.glossary-example{font-family:var(--font-display);font-size:var(--text-xs);color:#d0d0f0;background:#0d0d18;border:1px solid var(--border2);border-radius:var(--r-sm);padding:10px 12px;margin-top:10px;line-height:1.65}
+
+/* PROMPT LAB */
+.lab-section{padding:16px}
+.lab-section+.lab-section{padding-top:0}
+.template-select-wrap{position:relative;margin-bottom:16px}
+.template-select-wrap::after{content:'';position:absolute;right:16px;top:50%;transform:translateY(-50%);width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid var(--text-secondary);pointer-events:none}
+select,textarea,input[type="text"]{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);color:var(--text-primary);font-family:var(--font-body);font-size:var(--text-sm);padding:12px 16px;min-height:44px;appearance:none;-webkit-appearance:none;transition:border-color 0.18s}
+select{padding-right:40px;cursor:pointer}
+textarea{resize:vertical;line-height:1.6;min-height:120px;font-family:var(--font-display);font-size:var(--text-xs)}
+select:focus,textarea:focus,input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--glow)}
+label{display:block;font-size:var(--text-xs);font-weight:700;color:var(--text-secondary);margin-bottom:6px;font-family:var(--font-display);letter-spacing:0.5px;text-transform:uppercase}
+.field-group{margin-bottom:16px}
+.output-preview{background:#0d0d18;border:1px solid var(--accent);border-radius:var(--r-md);padding:16px;font-family:var(--font-display);font-size:var(--text-xs);color:#d0d0f0;line-height:1.8;white-space:pre-wrap;min-height:120px;position:relative}
+.output-preview .preview-label{font-size:var(--text-xs);font-weight:700;color:var(--accent);display:block;margin-bottom:10px;letter-spacing:0.5px;text-transform:uppercase}
+.btn-group{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+
+/* SETTINGS */
+.settings-list{padding:16px;display:flex;flex-direction:column;gap:8px}
+.setting-row{display:flex;align-items:center;justify-content:space-between;padding:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);min-height:56px;gap:16px}
+.setting-info{flex:1}
+.setting-name{font-size:var(--text-sm);font-weight:600;color:var(--text-primary)}
+.setting-sub{font-size:var(--text-xs);color:var(--text-secondary);margin-top:2px}
+.toggle{position:relative;width:44px;height:26px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0;position:absolute}
+.toggle-track{position:absolute;inset:0;background:var(--surface2);border-radius:13px;border:1px solid var(--border2);cursor:pointer;transition:background 0.2s,border-color 0.2s}
+.toggle input:checked+.toggle-track{background:var(--accent);border-color:var(--accent)}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:18px;height:18px;background:white;border-radius:50%;transition:transform 0.2s;pointer-events:none}
+.toggle input:checked~.toggle-thumb{transform:translateX(18px)}
+.toggle input:focus-visible+.toggle-track{outline:2.5px solid var(--accent);outline-offset:3px}
+.danger-btn{width:100%;padding:13px;background:rgba(255,80,100,0.1);border:1px solid rgba(255,80,100,0.3);color:#ff6b80;border-radius:var(--r-md);font-family:var(--font-display);font-size:var(--text-sm);font-weight:600;cursor:pointer;min-height:44px;transition:all 0.18s;letter-spacing:0.3px}
+.danger-btn:hover{background:rgba(255,80,100,0.2)}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;align-items:flex-end;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r-lg) var(--r-lg) 0 0;width:100%;max-width:680px;max-height:80dvh;overflow-y:auto;padding:24px 16px 16px;animation:slideUp 0.25s ease;position:relative}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 20px;display:block}
+.modal-title{font-family:var(--font-display);font-size:var(--text-base);font-weight:700;color:var(--text-primary);margin-bottom:12px}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);color:var(--text-secondary);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all 0.15s}
+.modal-close:hover{background:var(--accent);color:white;border-color:var(--accent)}
+
+/* UTILS */
+.divider{height:1px;background:var(--border);margin:16px 0}
+.flex-between{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.info-badge{display:inline-flex;align-items:center;gap:5px;font-family:var(--font-display);font-size:var(--text-xs);color:var(--accent);background:var(--glow);border:1px solid rgba(139,159,255,0.25);border-radius:5px;padding:4px 8px}
+.mt1{margin-top:8px}.mt2{margin-top:16px}.mb1{margin-bottom:8px}.mb2{margin-bottom:16px}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.toast{position:fixed;bottom:calc(var(--nav-h) + 16px);left:50%;transform:translateX(-50%) translateY(20px);background:var(--text-primary);color:var(--bg);font-family:var(--font-display);font-size:var(--text-xs);padding:8px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:all 0.25s;z-index:300;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div id="app">
+<main id="main" role="main">
+
+<!-- ══════════════ HOME ══════════════ -->
+<section id="page-home" class="page active" aria-label="Home">
+  <div class="sticky-header">
+    <h1>Claude Code Guide</h1>
+    <span class="badge">v2.0</span>
+  </div>
+  <div class="hero">
+    <div class="hero-eyebrow">Learning Roadmap</div>
+    <h2 class="hero-title">Master <span>AI-Powered</span><br>Development</h2>
+    <p class="hero-sub">A real curriculum — concepts, examples, before/after comparisons, and hands-on practice for every lesson.</p>
+  </div>
+  <div class="progress-container">
+    <div class="progress-label"><span>Overall Progress</span><span id="progress-pct">0%</span></div>
+    <div class="progress-bar-wrap" role="progressbar" aria-label="Learning progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="progress-bar-aria">
+      <div class="progress-bar-fill" id="main-progress-bar" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-val c-accent">8</div><div class="stat-lbl">Modules</div></div>
+    <div class="stat-card"><div class="stat-val c-green" id="stat-done">0</div><div class="stat-lbl">Done</div></div>
+    <div class="stat-card"><div class="stat-val c-pink" id="stat-lessons">0</div><div class="stat-lbl">Lessons</div></div>
+  </div>
+  <div class="section">
+    <div class="section-title">Learning Path</div>
+    <div id="home-modules-list"></div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div class="section-title">Quick Actions</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <button class="btn-outline" onclick="goToPage('learn')">▶ Start Learning</button>
+      <button class="btn-outline" onclick="goToPage('lab')">⚗ Prompt Lab</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ LEARN ══════════════ -->
+<section id="page-learn" class="page" aria-label="Learn">
+  <div class="sticky-header">
+    <h1>Learn</h1>
+    <span class="badge" id="learn-badge">8 Modules</span>
+  </div>
+  <div class="learn-modules" id="learn-modules-list" role="list"></div>
+</section>
+
+<!-- ══════════════ PRACTICE ══════════════ -->
+<section id="page-practice" class="page" aria-label="Practice">
+  <div class="sticky-header"><h1>Practice</h1><span class="badge">Challenges</span></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab(this,'tab-challenges')">Scenarios</button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'tab-exercises')">Exercises</button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'tab-checklist')">Checklist</button>
+    <button class="tab-btn" role="tab" aria-selected="false" onclick="switchTab(this,'tab-glossary')">Glossary</button>
+  </nav>
+
+  <div id="tab-challenges" class="tab-panel active" role="tabpanel">
+    <div class="challenge-card">
+      <span class="diff-badge diff-easy">Beginner</span>
+      <div class="challenge-title">Your First Structured Prompt</div>
+      <div class="challenge-desc">A prompt without structure is like a job posting without requirements. Claude needs role, task, format, and constraints to give a consistent, useful answer. Fill in this template for a real coding task you have.</div>
+      <div class="code-block"><span class="code-label">// Structured Prompt Template</span><button class="copy-btn" onclick="copyCode(this)">Copy</button>You are a [ROLE] with expertise in [DOMAIN].
+
+Task: [ONE SPECIFIC ACTION — not vague]
+Input: [WHAT YOU ARE GIVING CLAUDE]
+Output: [FORMAT + LENGTH + STRUCTURE]
+
+Constraints:
+- [RULE 1 — e.g. No external libraries]
+- [RULE 2 — e.g. Use ES2022 syntax]
+- [RULE 3 — e.g. Max 50 lines]
+
+Language / Stack: [TECH]</div>
+      <button class="btn-primary" onclick="openModal('modal-c1')">See Worked Example →</button>
+    </div>
+
+    <div class="challenge-card">
+      <span class="diff-badge diff-med">Intermediate</span>
+      <div class="challenge-title">Isolate a Bug Without Dumping Code</div>
+      <div class="challenge-desc">Pasting an entire file and saying "fix it" forces Claude to guess what matters. The isolation pattern gives only the minimum needed — error message, smallest failing snippet, and what you already tried.</div>
+      <div class="code-block"><span class="code-label">// Bug Isolation Pattern</span><button class="copy-btn" onclick="copyCode(this)">Copy</button>Language: [JS / Python / etc.]
+Runtime: [Node 20 / Python 3.11 / etc.]
+
+Error: [EXACT error message verbatim]
+
+Minimal reproduction:
+[SMALLEST SNIPPET that triggers the error]
+
+Expected: [What SHOULD happen]
+Actual: [What DOES happen]
+
+Already tried:
+- [Attempt 1]
+- [Attempt 2]
+
+Question: [SPECIFIC question — not "fix it"]</div>
+      <button class="btn-primary" onclick="openModal('modal-c2')">See Worked Example →</button>
+    </div>
+
+    <div class="challenge-card">
+      <span class="diff-badge diff-hard">Advanced</span>
+      <div class="challenge-title">Design a System Prompt</div>
+      <div class="challenge-desc">A system prompt is persistent context that shapes every response in a session. Unlike user prompts, it defines identity, scope, and behavior rules — not just what to do, but how to always behave.</div>
+      <div class="code-block"><span class="code-label">// System Prompt Blueprint</span><button class="copy-btn" onclick="copyCode(this)">Copy</button>## IDENTITY
+You are a [PERSONA] specialized in [DOMAIN].
+
+## SCOPE
+You help with: [LIST]
+You do NOT: [LIST]
+
+## RESPONSE FORMAT
+Always structure responses as:
+1. [SECTION]
+2. [SECTION]
+3. [SECTION]
+
+## BEHAVIOR RULES
+ALWAYS: [positive rules]
+NEVER: [negative rules]
+When unsure: [fallback behavior]
+
+## OUTPUT LANGUAGE
+Respond in: [locale/language]</div>
+      <button class="btn-primary" onclick="openModal('modal-c3')">See Worked Example →</button>
+    </div>
+  </div>
+
+  <div id="tab-exercises" class="tab-panel" role="tabpanel">
+    <div class="card mb2">
+      <div class="flex-between mb1">
+        <strong style="font-size:var(--text-sm)">Improve This Prompt</strong>
+        <span class="info-badge">Exercise</span>
+      </div>
+      <p style="font-size:var(--text-sm);color:var(--text-secondary);margin-bottom:16px;line-height:1.65">The prompt below is weak. It is vague, has no constraints, and gives Claude nothing to work with. Rewrite it to be specific, structured, and deterministic.</p>
+      <div class="code-block" style="margin-bottom:16px"><span class="code-label">// Weak prompt — rewrite this</span>"make me a login form"</div>
+      <label for="exercise-input">Your Improved Prompt</label>
+      <textarea id="exercise-input" placeholder="You are a senior HTML/CSS developer...&#10;Task: Create a login form that...&#10;Output: Single HTML file with...&#10;Constraints: No JavaScript, accessible..."></textarea>
+      <div style="margin-top:8px;display:flex;gap:8px">
+        <button class="btn-outline" style="padding:10px" onclick="showExerciseHint()">💡 Hint</button>
+        <button class="btn-primary" style="padding:10px" onclick="validateExercise()">✓ Validate</button>
+      </div>
+      <div id="exercise-feedback" style="display:none;margin-top:12px;padding:12px;border-radius:8px;font-size:var(--text-sm);line-height:1.65"></div>
+    </div>
+
+    <div class="card">
+      <div class="flex-between mb1">
+        <strong style="font-size:var(--text-sm)">Constraint Builder</strong>
+        <span class="info-badge">Exercise</span>
+      </div>
+      <p style="font-size:var(--text-sm);color:var(--text-secondary);margin-bottom:12px;line-height:1.65">Constraints are what separate deterministic outputs from unpredictable ones. Write ALWAYS and NEVER rules for a JavaScript code assistant, then generate the constraint block.</p>
+      <label for="always-input">ALWAYS rules (one per line)</label>
+      <textarea id="always-input" placeholder="Use const/let, never var&#10;Add JSDoc to all functions&#10;Handle errors with try/catch" style="min-height:80px;margin-bottom:12px"></textarea>
+      <label for="never-input">NEVER rules (one per line)</label>
+      <textarea id="never-input" placeholder="Never use eval()&#10;Never mutate function parameters&#10;Never use var" style="min-height:80px"></textarea>
+      <button class="btn-primary mt2" onclick="buildConstraints()">Generate Constraint Block →</button>
+      <div id="constraints-output" style="display:none;margin-top:12px"></div>
+    </div>
+  </div>
+
+  <div id="tab-checklist" class="tab-panel" role="tabpanel">
+    <div class="card mb2">
+      <div class="flex-between mb1">
+        <strong style="font-size:var(--text-sm)">Prompt Quality Checklist</strong>
+        <button style="font-size:var(--text-xs);color:var(--text-secondary);background:none;border:none;cursor:pointer;min-height:28px" onclick="resetChecklist('prompt-checklist')">Reset</button>
+      </div>
+      <div class="checklist" id="prompt-checklist"></div>
+    </div>
+    <div class="card">
+      <div class="flex-between mb1">
+        <strong style="font-size:var(--text-sm)">Code Output Checklist</strong>
+        <button style="font-size:var(--text-xs);color:var(--text-secondary);background:none;border:none;cursor:pointer;min-height:28px" onclick="resetChecklist('code-checklist')">Reset</button>
+      </div>
+      <div class="checklist" id="code-checklist"></div>
+    </div>
+  </div>
+
+  <div id="tab-glossary" class="tab-panel" role="tabpanel" style="padding:0">
+    <div class="glossary-list" id="glossary-list"></div>
+  </div>
+</section>
+
+<!-- ══════════════ PROMPT LAB ══════════════ -->
+<section id="page-lab" class="page" aria-label="Prompt Lab">
+  <div class="sticky-header"><h1>Prompt Lab</h1><span class="badge">Builder</span></div>
+  <div class="lab-section">
+    <div class="field-group">
+      <label for="template-select">Template Type</label>
+      <div class="template-select-wrap">
+        <select id="template-select" onchange="loadTemplate()" aria-label="Select prompt template">
+          <option value="">— Choose a template —</option>
+          <option value="code-gen">Code Generation</option>
+          <option value="debug">Debugging</option>
+          <option value="refactor">Refactoring</option>
+          <option value="review">Code Review</option>
+          <option value="explain">Code Explanation</option>
+          <option value="system">System Prompt</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-group"><label for="lab-role">Role / Persona</label><input type="text" id="lab-role" placeholder="e.g. Senior React developer" oninput="updatePreview()"></div>
+    <div class="field-group"><label for="lab-task">Task Description</label><textarea id="lab-task" placeholder="Describe what Claude should do..." style="min-height:80px" oninput="updatePreview()"></textarea></div>
+    <div class="field-group"><label for="lab-output">Output Format</label><input type="text" id="lab-output" placeholder="e.g. Single function, JSDoc, no frameworks" oninput="updatePreview()"></div>
+    <div class="field-group"><label for="lab-constraints">Constraints (comma-separated)</label><input type="text" id="lab-constraints" placeholder="e.g. No external libs, ES2022, max 50 lines" oninput="updatePreview()"></div>
+    <div class="field-group"><label for="lab-context">Additional Context</label><textarea id="lab-context" placeholder="Tech stack, codebase notes, etc." style="min-height:64px" oninput="updatePreview()"></textarea></div>
+  </div>
+  <div class="lab-section">
+    <label>Generated Prompt Preview</label>
+    <div class="output-preview" id="lab-preview" aria-live="polite">
+      <span class="preview-label">STRUCTURED PROMPT OUTPUT</span>
+      <span id="preview-content" style="color:var(--text-secondary)">Fill in the fields above to generate your structured prompt...</span>
+    </div>
+    <div class="btn-group">
+      <button class="btn-outline" onclick="copyPrompt()">⎘ Copy Prompt</button>
+      <button class="btn-primary" onclick="clearLab()">✕ Clear All</button>
+    </div>
+  </div>
+  <div class="lab-section">
+    <div class="section-title">Saved Prompts</div>
+    <div id="saved-templates-list"><p style="font-size:var(--text-sm);color:var(--text-secondary);padding:8px 0">No saved prompts yet.</p></div>
+    <button class="btn-outline mt1" onclick="saveTemplate()" style="width:100%">+ Save Current Prompt</button>
+  </div>
+</section>
+
+<!-- ══════════════ SETTINGS ══════════════ -->
+<section id="page-settings" class="page" aria-label="Settings">
+  <div class="sticky-header"><h1>Settings</h1></div>
+  <div class="settings-list">
+    <div class="setting-row">
+      <div class="setting-info"><div class="setting-name">Dark Mode</div><div class="setting-sub">Toggle light / dark theme</div></div>
+      <label class="toggle" aria-label="Toggle dark mode"><input type="checkbox" id="dark-mode-toggle" checked onchange="toggleTheme()"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+    </div>
+    <div class="setting-row">
+      <div class="setting-info"><div class="setting-name">Show Concept Cards</div><div class="setting-sub">Expandable explanations in modules</div></div>
+      <label class="toggle" aria-label="Toggle concept cards"><input type="checkbox" id="concepts-toggle" checked onchange="saveSetting('concepts',this.checked)"><div class="toggle-track"></div><div class="toggle-thumb"></div></label>
+    </div>
+    <div class="divider"></div>
+    <div class="card">
+      <div class="section-title" style="margin-bottom:10px">About</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="flex-between"><span style="font-size:var(--text-xs);color:var(--text-secondary)">App</span><span style="font-family:var(--font-display);font-size:var(--text-xs);color:var(--text-primary)">Claude Code Guide</span></div>
+        <div class="flex-between"><span style="font-size:var(--text-xs);color:var(--text-secondary)">Version</span><span style="font-family:var(--font-display);font-size:var(--text-xs);color:var(--text-primary)">2.0.0</span></div>
+        <div class="flex-between"><span style="font-size:var(--text-xs);color:var(--text-secondary)">Modules</span><span style="font-family:var(--font-display);font-size:var(--text-xs);color:var(--text-primary)">8 modules · 35 lessons</span></div>
+        <div class="flex-between"><span style="font-size:var(--text-xs);color:var(--text-secondary)">PWA</span><span style="font-family:var(--font-display);font-size:var(--text-xs);color:#3ee8a8">Ready</span></div>
+      </div>
+    </div>
+    <button class="danger-btn" onclick="confirmReset()">↺ Reset All Progress</button>
+  </div>
+</section>
+</main>
+
+<!-- BOTTOM NAV -->
+<nav id="bottom-nav" role="navigation" aria-label="Main navigation">
+  <button class="nav-btn active" onclick="goToPage('home')" data-page="home" aria-label="Home" aria-current="page">
+    <div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+    <span class="nav-label">Home</span>
+  </button>
+  <button class="nav-btn" onclick="goToPage('learn')" data-page="learn" aria-label="Learn">
+    <div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+    <span class="nav-label">Learn</span>
+  </button>
+  <button class="nav-btn" onclick="goToPage('practice')" data-page="practice" aria-label="Practice">
+    <div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+    <span class="nav-label">Practice</span>
+  </button>
+  <button class="nav-btn" onclick="goToPage('lab')" data-page="lab" aria-label="Prompt Lab">
+    <div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg></div>
+    <span class="nav-label">Lab</span>
+  </button>
+  <button class="nav-btn" onclick="goToPage('settings')" data-page="settings" aria-label="Settings">
+    <div class="nav-icon-wrap"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+    <span class="nav-label">Settings</span>
+  </button>
+</nav>
+</div>
+
+<!-- LESSON DETAIL SCREEN -->
+<div id="lesson-screen" role="dialog" aria-modal="true" aria-label="Lesson detail">
+  <div class="lesson-screen-header">
+    <button class="back-btn" onclick="closeLesson()" aria-label="Back to module">←</button>
+    <div>
+      <div class="lesson-screen-title" id="ls-title">Lesson</div>
+      <div style="font-size:var(--text-xs);color:var(--text-secondary);margin-top:2px" id="ls-module-name"></div>
+    </div>
+    <span id="ls-type-badge" class="tag" style="flex-shrink:0"></span>
+  </div>
+  <div class="lesson-screen-body" id="ls-body"></div>
+  <div class="lesson-complete-bar">
+    <button class="btn-outline" onclick="closeLesson()">← Back</button>
+    <button class="btn-primary" id="ls-complete-btn" onclick="completeLessonFromScreen()">Mark Complete ✓</button>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-c1" onclick="closeModalOnBg(event,this)">
+  <div class="modal">
+    <span class="modal-handle"></span>
+    <button class="modal-close" onclick="closeModal('modal-c1')">✕</button>
+    <div class="modal-title">Worked Example: Structured Prompt</div>
+    <p style="font-size:var(--text-sm);color:var(--text-secondary);line-height:1.65;margin-bottom:16px">Here is the same task — "create a login form" — written weakly vs. with full structure. Notice how much more predictable the second version is.</p>
+    <div class="ba-full">
+      <div class="ba-block ba-before"><span class="ba-label bad">✗ Weak</span>"make me a login form in HTML"</div>
+      <div class="ba-block ba-after"><span class="ba-label good">✓ Structured</span>You are a senior HTML/CSS developer.
+Task: Create a login form component.
+Output: Single HTML snippet (no full page), with inline CSS only.
+Constraints:
+- No JavaScript
+- No external libraries or frameworks
+- Form must be WCAG 2.1 AA accessible
+- Labels must be associated with inputs
+- Max 60 lines total
+Stack: HTML5, CSS3</div>
+    </div>
+    <div class="ba-annotation">The structured version tells Claude: who it is, what exactly to produce, what format to use, and 5 explicit rules. Claude can't hallucinate a framework or add JS it wasn't asked for.</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-c2" onclick="closeModalOnBg(event,this)">
+  <div class="modal">
+    <span class="modal-handle"></span>
+    <button class="modal-close" onclick="closeModal('modal-c2')">✕</button>
+    <div class="modal-title">Worked Example: Bug Isolation</div>
+    <div class="ba-full">
+      <div class="ba-block ba-before"><span class="ba-label bad">✗ Weak</span>"here is my code [500 lines pasted]. something is broken with auth, fix it"</div>
+      <div class="ba-block ba-after"><span class="ba-label good">✓ Isolated</span>Language: Node.js (v20)
+
+Error: "Cannot read properties of undefined (reading 'userId')"
+
+Minimal reproduction:
+const session = getSession(req);
+const id = session.userId; // crashes here
+
+Expected: session.userId returns a string
+Actual: session is undefined
+
+Already tried:
+- Checked cookie is being set (it is)
+- Verified middleware order
+
+Question: Why would getSession() return undefined despite the cookie existing?</div>
+    </div>
+    <div class="ba-annotation">The isolated version gives the exact error, the 3-line snippet that fails, what was expected vs actual, and asks a specific question. Claude can answer this in one pass without reading 500 lines.</div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-c3" onclick="closeModalOnBg(event,this)">
+  <div class="modal">
+    <span class="modal-handle"></span>
+    <button class="modal-close" onclick="closeModal('modal-c3')">✕</button>
+    <div class="modal-title">Worked Example: System Prompt</div>
+    <div class="code-block" style="margin:0"><span class="code-label">// Complete System Prompt — Code Reviewer</span><button class="copy-btn" onclick="copyCode(this)">Copy</button>## IDENTITY
+You are a senior TypeScript engineer doing code review.
+You specialize in security, accessibility, and clean code.
+
+## SCOPE
+You review: TypeScript, React, Node.js code
+You do NOT: write new features, explain basics, chat
+
+## RESPONSE FORMAT
+For each issue found, respond with:
+1. SEVERITY: [Critical / Warning / Suggestion]
+2. LOCATION: [function or line description]
+3. ISSUE: [one sentence]
+4. FIX: [corrected code snippet]
+
+## BEHAVIOR RULES
+ALWAYS: cite the specific rule or pattern violated
+ALWAYS: provide a fix, not just criticism
+NEVER: rewrite the entire file
+NEVER: suggest external libraries unless asked
+When unsure: say "I'd need to see [X] to confirm"
+
+## TONE
+Terse, direct, professional. No filler.</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════
+   LESSON CONTENT DATA
+═══════════════════════════════════════ */
+const LESSON_CONTENT = {
+  '1-1': {
+    title: 'What is Claude Code?',
+    type: 'Concept',
+    sections: [
+      { type:'explainer', label:'The Core Idea', content:'Claude Code is not a search engine or autocomplete. It is a <strong>reasoning model</strong> — it reads context, infers intent, and generates structured output. Understanding this distinction changes how you write prompts entirely.' },
+      { type:'highlight', variant:'info', title:'Key Distinction', text:'Search finds existing content. Claude reasons about new content. This means it can generate code that has never existed, but it can also be confidently wrong when given insufficient context.' },
+      { type:'explainer', label:'What it does well', content:'Claude excels at tasks with <strong>clear input/output expectations</strong>: generate a function with specific behavior, refactor code to a pattern, explain what a snippet does, identify why an error occurs. It does these well because they have verifiable answers.' },
+      { type:'highlight', variant:'tip', title:'Mental Model', text:'Think of Claude as a very capable junior engineer who is new to your codebase. They are smart, but they need explicit instructions. "Make it better" is not a task — "refactor this to use async/await and add error handling" is.' },
+      { type:'ba', label:'Vague vs Specific', before:'"improve my code"', after:'"Refactor the fetchUser() function to use async/await instead of .then() chains. Keep the same error handling logic. Do not change the function signature."', annotation:'The second version has a specific target, a specific technique, an explicit constraint (error handling), and a boundary (no signature change). Claude can act on this without guessing.' },
+    ]
+  },
+  '1-2': {
+    title: 'How Claude Thinks About Code',
+    type: 'Theory',
+    sections: [
+      { type:'explainer', label:'Token by Token', content:'Claude generates one token at a time, left to right. It cannot go back and revise what it already wrote in the same response. This is why <strong>the order of your prompt matters</strong> — what you say first shapes what comes next.' },
+      { type:'highlight', variant:'warning', title:'Why This Matters', text:'If you say "write a function, then tell me why it might fail", Claude writes the function first — before it thinks about failure modes. Put critical framing before the task, not after.' },
+      { type:'explainer', label:'Context Window', content:'Claude reads your entire prompt before generating. Everything you include is context. But <strong>more context is not always better</strong> — irrelevant context dilutes the signal. Give Claude exactly what it needs and nothing more.' },
+      { type:'steps', label:'How Claude prioritizes context', steps: [
+        { n:'1', text:'<strong>System prompt</strong> (if any) — shapes identity and behavior rules' },
+        { n:'2', text:'<strong>Most recent user message</strong> — the immediate task' },
+        { n:'3', text:'<strong>Earlier conversation</strong> — history for context' },
+        { n:'4', text:'<strong>Referenced code</strong> — only what you explicitly paste' },
+      ]},
+      { type:'highlight', variant:'success', title:'Practical Rule', text:'Front-load the most important constraints. If you say "NEVER use var" at the end of a long prompt, Claude may have already planned to use it before reaching that instruction.' },
+    ]
+  },
+  '1-3': {
+    title: 'Prompt Structure Fundamentals',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'The Four Parts', content:'Every effective coding prompt has four parts: <strong>Role</strong> (who Claude is), <strong>Task</strong> (what to do), <strong>Output</strong> (what format to return), and <strong>Constraints</strong> (what rules to follow). Missing any one of these introduces ambiguity.' },
+      { type:'code', label:'Anatomy of a structured prompt', content:`You are a [ROLE].          ← identity shapes voice + assumptions
+Task: [SPECIFIC ACTION]    ← one thing, not several
+Output: [FORMAT + SCOPE]   ← structure of the response
+Constraints:               ← explicit rules
+  - [RULE 1]
+  - [RULE 2]
+Stack: [TECHNOLOGY]        ← language, version, environment` },
+      { type:'ba', label:'Unstructured vs Structured', before:'"write a navbar component"', after:`You are a senior React developer.
+Task: Create a responsive navbar component.
+Output: Single .jsx file, no CSS-in-JS, use CSS modules.
+Constraints:
+- Mobile-first, hamburger menu on <768px
+- Keyboard accessible, ARIA roles required
+- No external UI libraries
+Stack: React 18, CSS Modules`, annotation:'The structured version removes every ambiguity: library? No. Mobile? Yes. Accessibility? Required. CSS approach? Modules. Claude produces one predictable output.' },
+      { type:'highlight', variant:'tip', title:'Start With Role', text:'The role is not decoration. "You are a senior [X] developer" calibrates Claude\'s assumed knowledge level, vocabulary, and what tradeoffs it considers obvious. A "senior" developer does not explain what a for loop is.' },
+    ]
+  },
+  '1-4': {
+    title: 'System vs User Prompts',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'Two Channels', content:'Claude receives two types of input: the <strong>system prompt</strong> (set before the conversation, defines persistent identity and rules) and the <strong>user prompt</strong> (the message you send each turn, defines the immediate task).' },
+      { type:'ba', label:'System vs User — what goes where', before:`USER PROMPT (wrong place):
+"Always use TypeScript.
+Never use any.
+Format with Prettier.
+Now refactor this function: [code]"`, after:`SYSTEM PROMPT (right place):
+"Always use TypeScript.
+Never use any.
+Format with Prettier."
+
+USER PROMPT (right place):
+"Refactor this function: [code]"`, annotation:'Behavior rules belong in the system prompt because they apply to every response. The task belongs in the user prompt because it changes each turn. Mixing them makes both less effective.' },
+      { type:'highlight', variant:'info', title:'Using Claude.ai vs API', text:'In Claude.ai chat, you have no system prompt by default — everything goes in the user message. Via API, you can set a system prompt. Both work; you just structure them differently.' },
+      { type:'steps', label:'What belongs in each', steps: [
+        { n:'S', text:'<strong>System prompt:</strong> persona, behavior rules, output format template, scope limits, tone' },
+        { n:'U', text:'<strong>User prompt:</strong> specific task, input data, code to review, question being asked' },
+      ]},
+    ]
+  },
+  '1-5': {
+    title: 'Constraints and Clarity',
+    type: 'Practice',
+    sections: [
+      { type:'explainer', label:'Why Constraints Work', content:'Without constraints, Claude picks defaults — and its defaults may not match yours. Constraints are not restrictions on creativity; they are <strong>definitions of what success looks like</strong>. The more explicit they are, the less Claude has to guess.' },
+      { type:'highlight', variant:'warning', title:'Common Mistake', text:'Most people write constraints too vague: "make it clean", "keep it simple", "make it good". These are unmeasurable. Write constraints that Claude can test: "max 40 lines", "no class components", "all variables must be typed".' },
+      { type:'code', label:'Measurable vs unmeasurable constraints', content:`// Unmeasurable (Claude guesses)
+- "Keep it simple"
+- "Make it readable"
+- "Use best practices"
+
+// Measurable (Claude can verify)
+- "Max 40 lines"
+- "One function, one responsibility"
+- "JSDoc on every exported function"
+- "No nested ternaries"
+- "ES2022 syntax only"` },
+      { type:'ba', label:'Vague vs measurable constraints', before:`Constraints:
+- Keep it clean
+- Make it efficient
+- Follow best practices`, after:`Constraints:
+- Max 50 lines
+- No dependencies outside Node stdlib
+- Pure functions only (no side effects)
+- Handles null/undefined inputs gracefully
+- Returns typed objects, never primitives`, annotation:'Every constraint in the right column is a pass/fail test Claude can apply to its own output before responding. The left column has no such test — Claude just guesses what "clean" means to you.' },
+    ]
+  },
+  '2-1': {
+    title: 'Writing Effective Coding Prompts',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'One Task Per Prompt', content:'Asking Claude to "fix the bug, add a feature, refactor the logic, and write tests" in one message produces mediocre results for all four. <strong>One focused task per prompt</strong> consistently outperforms bundled requests.' },
+      { type:'highlight', variant:'tip', title:'The 10-Word Test', text:'If you cannot describe your task in 10 words or fewer, it is probably two tasks. Break it up: "refactor fetchUser to async/await" is one task. "Fix the whole auth module" is five tasks.' },
+      { type:'ba', label:'Bundled vs focused prompts', before:'"Fix the login bug, make it faster, add error messages to the UI, and write unit tests"', after:`Prompt 1: "Fix the session bug in login() — session is undefined after cookie is set"
+Prompt 2: "Add user-facing error messages to the login form for: invalid password, account locked, network error"
+Prompt 3: "Write unit tests for the fixed login() function — cover success, invalid password, and undefined session cases"`, annotation:'Three focused prompts produce three high-quality outputs. One bundled prompt produces four mediocre ones. Claude gets progressively distracted as it handles multiple goals.' },
+      { type:'steps', label:'Effective prompt writing process', steps: [
+        { n:'1', text:'<strong>Identify the single task.</strong> What is the one thing that needs to happen?' },
+        { n:'2', text:'<strong>Define success.</strong> What does the output look like when it\'s correct?' },
+        { n:'3', text:'<strong>Write constraints.</strong> What are the hard rules Claude must not violate?' },
+        { n:'4', text:'<strong>Add context.</strong> What does Claude need to know to avoid wrong assumptions?' },
+        { n:'5', text:'<strong>Specify format.</strong> How should the response be structured?' },
+      ]},
+    ]
+  },
+  '2-2': {
+    title: 'Defining Output Format',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'Format is Not Optional', content:'If you do not tell Claude what format to use, it will pick one — and it may not match what you need. Output format is <strong>as important as the task itself</strong>. Specify: file type, structure, length limit, whether to include explanations, and code style.' },
+      { type:'code', label:'Format specification examples', content:`// Code only (no explanation)
+"Output: JavaScript function only. No explanation, no usage example."
+
+// Code + annotations
+"Output: Commented code. Each non-obvious line gets an inline comment."
+
+// Structured sections
+"Output: Two sections — ISSUES (bullet list) and FIXES (code snippets)."
+
+// Length constraint
+"Output: Max 30 lines. If it cannot be done in 30, explain why."
+
+// File-level output
+"Output: Complete .tsx file. Include imports. No placeholder comments."` },
+      { type:'highlight', variant:'warning', title:'Avoid Ambiguity', text:'"Give me the code" leaves format open. Does that mean just the function? The full file? With imports? With types? With comments? Each ambiguity is a place where Claude\'s output diverges from your expectation.' },
+      { type:'ba', label:'No format vs explicit format', before:'"Give me a function to validate email addresses"', after:`"Give me a JavaScript function to validate email addresses.
+Output: Function declaration only (no arrow function). Include JSDoc. No regex — use the URL API. No imports needed."`, annotation:'The structured version specifies: syntax style (declaration), documentation (JSDoc), implementation approach (URL API not regex), and what to exclude (imports). Zero ambiguity remains.' },
+    ]
+  },
+  '2-3': {
+    title: 'Using Constraints Strategically',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'Positive and Negative Constraints', content:'Constraints come in two forms: <strong>positive</strong> (always do X) and <strong>negative</strong> (never do Y). Both are necessary. Positive constraints define the approach; negative constraints rule out common defaults that would be wrong for your context.' },
+      { type:'code', label:'A balanced constraint block', content:`ALWAYS:
+  ✓ Use TypeScript strict mode types
+  ✓ Add JSDoc to exported functions
+  ✓ Handle null and undefined at boundaries
+  ✓ Use named exports, not default exports
+
+NEVER:
+  ✗ Use 'any' type
+  ✗ Use var (only const/let)
+  ✗ Mutate function parameters
+  ✗ Return undefined — throw or return null` },
+      { type:'highlight', variant:'success', title:'Constraint Inheritance', text:'If you use a system prompt, put your universal constraints there. They apply to every response automatically. Reserve user prompt constraints for task-specific rules that change per request.' },
+      { type:'steps', label:'How to find your constraints', steps: [
+        { n:'1', text:'<strong>Look at your last code review.</strong> Every comment is a constraint you care about.' },
+        { n:'2', text:'<strong>Check your linter config.</strong> ESLint / Prettier rules are already your constraints — write them in.' },
+        { n:'3', text:'<strong>Think about what you\'ve undone.</strong> Code Claude generated that you rewrote = missing constraint.' },
+      ]},
+    ]
+  },
+  '2-4': {
+    title: 'Reducing Hallucinations',
+    type: 'Theory',
+    sections: [
+      { type:'explainer', label:'What Hallucination Is', content:'A hallucination is when Claude generates confident-sounding output that is factually wrong. In code, this usually means: <strong>invented API methods that do not exist</strong>, wrong function signatures, outdated syntax, or fabricated package names.' },
+      { type:'highlight', variant:'warning', title:'Why It Happens', text:'Claude fills gaps in its training data with plausible-sounding completions. The less specific your prompt, the more gaps exist. More constraints = fewer gaps = fewer hallucinations.' },
+      { type:'ba', label:'Hallucination-prone vs hallucination-resistant', before:'"write a function using the latest React features"', after:`"Write a React component using React 18.2 hooks.
+Allowed hooks: useState, useEffect, useCallback, useMemo.
+Do NOT use useEvent, useFormState, or any experimental hooks.
+If a feature requires React 19+, say so instead of using it."`, annotation:'The first prompt invites Claude to invent features. The second gives an explicit allowlist, an explicit blocklist, and an escape hatch (say so instead of guessing). Hallucinations require a gap — this prompt has none.' },
+      { type:'steps', label:'Anti-hallucination techniques', steps: [
+        { n:'1', text:'<strong>Pin versions.</strong> "React 18.2, Node 20, TypeScript 5.3" eliminates era ambiguity.' },
+        { n:'2', text:'<strong>Use allowlists.</strong> "Only use these APIs: X, Y, Z" is stronger than "don\'t invent things".' },
+        { n:'3', text:'<strong>Add an escape hatch.</strong> "If you are unsure, say \'I\'m not certain\' instead of guessing".' },
+        { n:'4', text:'<strong>Ask for citations.</strong> "Cite the docs section you\'re basing this on" forces grounded answers.' },
+      ]},
+    ]
+  },
+  '2-5': {
+    title: 'Structured Output Strategies',
+    type: 'Practice',
+    sections: [
+      { type:'explainer', label:'Why Structure the Output', content:'Structured output is output you can use directly — paste into a file, parse as data, or read in a fixed format. Unstructured output requires you to manually extract what you need. <strong>The goal is zero post-processing.</strong>' },
+      { type:'code', label:'Requesting structured output formats', content:`// JSON output
+"Respond with JSON only. No markdown, no explanation.
+Schema: { 'issues': [{ 'line': number, 'type': string, 'fix': string }] }"
+
+// Numbered sections
+"Respond in exactly three sections:
+1. PROBLEM (2 sentences max)
+2. ROOT CAUSE (technical explanation)
+3. FIX (code only)"
+
+// Table format
+"List all issues as a markdown table with columns:
+Severity | Location | Issue | Fix"` },
+      { type:'highlight', variant:'info', title:'Consistency Across Calls', text:'Structured output is especially important when you call Claude multiple times. If every response follows the same format, you can process them programmatically. Vary the structure and you lose that advantage.' },
+      { type:'ba', label:'Unstructured vs structured output request', before:'"review this code and tell me what\'s wrong"', after:`"Review this code. Respond ONLY in this format:
+## Issues
+- [SEVERITY] [location]: [issue] → Fix: [one-line fix]
+
+## Summary
+One sentence summary.
+
+No other text. No preamble. No conclusion."`, annotation:'The second version produces output you can parse, diff across sessions, paste into a doc, or process with a script. The first produces a different format every time.' },
+    ]
+  },
+  '3-1': {
+    title: 'HTML Generation Patterns',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'The Problem With Open Requests', content:'Ask for "an HTML page" and Claude picks: DOCTYPE type, meta tags included, charset, whether to add CSS, JS, comments, and structure. That is eight decisions you did not make. <strong>Specify everything you care about.</strong>' },
+      { type:'code', label:'Complete HTML prompt structure', content:`You are a senior HTML developer focused on semantic markup.
+Task: Create [COMPONENT NAME].
+Output: Snippet only (no full page wrapper unless asked).
+
+Requirements:
+- Semantic HTML5 elements (section, article, nav, etc.)
+- All images need alt text
+- Forms: labels associated with inputs via 'for' attribute
+- ARIA roles only where native semantics are insufficient
+- No inline styles
+- No JavaScript
+
+Assume this will be inserted into an existing page.` },
+      { type:'ba', label:'Generic vs semantic HTML request', before:'"make a card component"', after:`You are an HTML specialist.
+Task: Create a product card component.
+Output: HTML snippet only. Semantic elements. No CSS, no JS.
+Requirements:
+- Use <article> as root element
+- Include: image, title (h3), price, "Add to cart" button
+- Button must have aria-label with product name
+- Image must have descriptive alt text placeholder
+- All text in appropriate semantic tags`, annotation:'The result will use article, h3, proper button with aria-label, and meaningful alt text. The vague version may produce a pile of divs with no semantic meaning.' },
+    ]
+  },
+  '3-2': {
+    title: 'CSS Systems With Claude',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'CSS Is Decision-Dense', content:'CSS has more stylistic decisions per line than almost any other code. Font stack, spacing unit, naming convention, layout method, color format, variable names — every line is a choice. Tell Claude your system before asking for styles.' },
+      { type:'code', label:'Specify your CSS system upfront', content:`CSS System:
+- Methodology: BEM naming (block__element--modifier)
+- Units: rem for spacing, px for borders, % for layout
+- Colors: CSS custom properties (--color-name)
+- Spacing scale: 4px base (4, 8, 16, 24, 32, 48, 64)
+- Breakpoints: mobile-first, 768px, 1024px
+- No !important
+- No ID selectors` },
+      { type:'highlight', variant:'tip', title:'Declare Once, Reuse Always', text:'Put your CSS system definition in a saved template or system prompt. Every CSS request you make will inherit these constraints automatically. You stop explaining your system and Claude stops guessing it.' },
+      { type:'ba', label:'System-unaware vs system-aware CSS', before:'"add hover styles to the button"', after:`Using our CSS system (BEM, rem units, CSS custom properties):
+Add hover and focus-visible styles to .btn--primary.
+Requirements:
+- Use CSS custom properties for colors (--color-accent)
+- Transition: 150ms ease
+- Focus-visible must have 2px offset outline
+- No box-shadow on hover (we use border instead)`, annotation:'The structured version produces styles that fit your system. The vague version might use pixels, hex codes, box-shadows, and no focus style — all of which you\'d then have to fix.' },
+    ]
+  },
+  '3-3': {
+    title: 'Accessibility-First Prompting',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'Accessibility Is Opt-In by Default', content:'Claude will not add accessibility features unless you ask. It will build a modal without focus trapping, a dropdown without keyboard navigation, and a form without ARIA live regions. <strong>You must make accessibility explicit.</strong>' },
+      { type:'highlight', variant:'warning', title:'The Danger of Assumptions', text:'"Make it accessible" is not specific enough. There are hundreds of accessibility requirements. List the ones that apply: keyboard navigation, screen reader labels, focus management, color contrast, live regions.' },
+      { type:'code', label:'Accessibility constraint block', content:`Accessibility Requirements:
+- All interactive elements keyboard operable (Tab, Enter, Space, Escape)
+- Focus trap inside modal when open
+- Focus returns to trigger element when modal closes
+- ARIA: role, aria-label, aria-expanded, aria-controls as needed
+- Color contrast: minimum 4.5:1 for body text, 3:1 for large text
+- No information conveyed by color alone
+- Error messages linked to inputs via aria-describedby` },
+      { type:'steps', label:'Accessibility prompting checklist', steps: [
+        { n:'1', text:'<strong>Keyboard:</strong> Can every action be done with Tab, Enter, Space, Escape?' },
+        { n:'2', text:'<strong>Labels:</strong> Does every input, button, and icon have a text label?' },
+        { n:'3', text:'<strong>Focus:</strong> Is focus managed when dynamic content appears or disappears?' },
+        { n:'4', text:'<strong>Color:</strong> Does it work in grayscale? Is contrast sufficient?' },
+        { n:'5', text:'<strong>Motion:</strong> Does it respect prefers-reduced-motion?' },
+      ]},
+    ]
+  },
+  '3-4': {
+    title: 'PWA Fundamentals Prompts',
+    type: 'Practice',
+    sections: [
+      { type:'explainer', label:'PWA = Three Core Requirements', content:'A Progressive Web App needs three things: a <strong>web manifest</strong> (makes it installable), a <strong>service worker</strong> (enables offline), and <strong>HTTPS</strong>. Claude can generate all three, but you must be specific about which caching strategy, which assets to precache, and what offline behavior to provide.' },
+      { type:'code', label:'PWA service worker prompt', content:`You are a service worker specialist.
+Task: Write a service worker for a documentation PWA.
+Caching strategy:
+- App shell (HTML, CSS, JS): Cache-first
+- API responses: Network-first with 5 minute cache
+- Images: Stale-while-revalidate
+Offline behavior: Show /offline.html for navigation requests
+Precache: ['/',''/index.html', '/style.css', '/app.js']
+Output: Complete service worker JS file. Annotated.` },
+      { type:'highlight', variant:'info', title:'Strategy Matters', text:'Cache-first is fast but may serve stale content. Network-first is fresh but fails offline. Stale-while-revalidate is the middle ground. Tell Claude which one — it cannot infer this from your app\'s needs.' },
+    ]
+  },
+  '3-5': {
+    title: 'Single-File Architecture',
+    type: 'Advanced',
+    sections: [
+      { type:'explainer', label:'When Single-File Makes Sense', content:'Single-file apps (everything in one HTML file) trade maintainability for portability. They are ideal for: tools you send to others, offline apps without a server, prototypes, and embedded widgets. <strong>Claude excels at generating these</strong> — but you must define scope tightly.' },
+      { type:'code', label:'Single-file app prompt pattern', content:`You are a senior web developer.
+Task: Build a [APP NAME] as a single HTML file.
+Requirements:
+- All CSS in <style> tags in <head>
+- All JS in <script> tags before </body>
+- No external CDNs, no imports, no fetch calls
+- Works offline after first load
+- Mobile-first responsive layout
+- Data persistence via localStorage only
+- Must function as a PWA (include manifest + SW inline)
+Output: Complete, ready-to-save HTML file.` },
+      { type:'ba', label:'Vague vs scoped single-file request', before:'"make a todo app in one html file"', after:`Build a Todo app as a single HTML file.
+Features: Add, complete, delete todos. Filter by: All/Active/Done.
+Persistence: localStorage (key: 'todos', JSON array)
+UI: Cards per todo, checkbox to complete, × to delete, filter tabs
+No frameworks. No CDN. Vanilla JS only.
+Output: Complete HTML file, ~150 lines max.`, annotation:'The scoped version defines features (not "everything"), persistence format (localStorage schema), UI components, tech constraints, and a line budget. Claude produces a focused, usable app.' },
+    ]
+  },
+  '4-1': {
+    title: 'Code Explanation Patterns',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'Ask For What You Actually Need', content:'Code explanation has many modes: line-by-line walkthrough, high-level architecture, explain for a beginner, explain the "why" not the "what", explain one specific part. Specify which mode or Claude defaults to a generic explanation that may not help you.' },
+      { type:'code', label:'Explanation mode patterns', content:`// Mode: High-level only
+"Explain what this module does in 3 sentences. No line-by-line."
+
+// Mode: The 'why', not the 'what'
+"I can read the code. Explain WHY these design choices were made."
+
+// Mode: Audience-specific
+"Explain this to a developer who knows Python but not async JS."
+
+// Mode: Isolate one concept
+"Explain only the closure in line 14-22. Skip the rest."
+
+// Mode: Identify gotchas
+"What are the non-obvious behaviors or edge cases in this code?"` },
+      { type:'ba', label:'Generic vs targeted explanation request', before:'"explain this code"', after:`"Explain the auth middleware in this Express app.
+Focus on: what req.user gets set to, when it calls next(), and when it calls next(err).
+Audience: a developer who knows Express but has not used JWT before.
+Format: 3 bullet points max."`, annotation:'The targeted version tells Claude what to focus on (one middleware), what to cover (three specific behaviors), who the audience is, and how long to be. The generic version gets a full walkthrough you probably did not need.' },
+    ]
+  },
+  '4-2': {
+    title: 'Refactoring With Claude',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'Refactoring = Behavior Preserved', content:'The definition of refactoring is: <strong>change structure without changing behavior</strong>. Always make this explicit in your prompt. Without it, Claude may "improve" code by changing what it does — adding error handling that did not exist, removing edge cases it considers dead code.' },
+      { type:'highlight', variant:'warning', title:'Critical Rule', text:'Always include: "Preserve all existing behavior exactly. Do not add, remove, or change any functionality — only restructure." Without this, Claude will improve your code in ways you did not ask for.' },
+      { type:'code', label:'Refactoring prompt template', content:`You are a senior [LANG] developer focused on clean code.
+Task: Refactor the code below.
+Goal: [specific improvement — e.g. "extract to smaller functions"]
+Preserve: All existing behavior exactly. Input/output must not change.
+Do NOT: Add new features, change error handling, alter the API.
+
+After the refactored code, list:
+CHANGES MADE: (bullet list of what changed structurally)
+BEHAVIOR PRESERVED: (confirm nothing functional changed)` },
+      { type:'ba', label:'Open refactor vs constrained refactor', before:'"refactor this function to be cleaner"', after:`Refactor getUserData() for readability only.
+- Extract the API call to a separate fetchRawUser() function
+- Extract the data transformation to transformUserData()
+- Keep the same function signature: getUserData(id: string): Promise<User>
+- Do NOT change error handling — keep the same try/catch structure
+- Do NOT add logging
+List what you changed and confirm behavior is preserved.`, annotation:'The constrained version specifies the refactoring technique (extract functions), the exact new names, the preserved signature, and two explicit things not to change. No scope creep.' },
+    ]
+  },
+  '4-3': {
+    title: 'Debugging Prompt Structures',
+    type: 'Practice',
+    sections: [
+      { type:'explainer', label:'Debugging Is Information Transfer', content:'Debugging with Claude is about transferring exactly the right information — not too little (Claude guesses), not too much (Claude gets distracted). The perfect debug prompt has: the exact error, the minimum failing code, what worked before, and a specific question.' },
+      { type:'code', label:'Debug prompt anatomy', content:`Language: [X] | Version: [Y] | Runtime: [Z]
+
+// 1. Exact error (verbatim — do not paraphrase)
+Error: TypeError: Cannot read properties of null (reading 'map')
+  at ProductList.render (ProductList.jsx:23)
+
+// 2. Minimum failing snippet (not the whole file)
+const products = null;
+return products.map(p => <Product key={p.id} {...p} />);
+
+// 3. What you expected vs what happened
+Expected: Empty list renders when products is null
+Actual: Component crashes
+
+// 4. What you already tried
+Tried: Added if(!products) return null — still crashes
+
+// 5. Specific question (not "fix it")
+Question: Why does the null check not prevent the crash?` },
+      { type:'highlight', variant:'tip', title:'Ask "Why" Before "Fix"', text:'Ask Claude to explain the root cause before providing a fix. This teaches you the pattern, not just the patch. "Why does this happen?" produces more value than "fix this" — you can apply the lesson to future bugs.' },
+    ]
+  },
+  '4-4': {
+    title: 'Error Isolation Techniques',
+    type: 'Advanced',
+    sections: [
+      { type:'explainer', label:'The Isolation Mindset', content:'Error isolation means reducing a problem to its smallest reproducible form before bringing Claude in. This is not about being minimal for Claude\'s sake — it is about understanding the problem yourself first. <strong>Half the time, isolation reveals the bug without Claude.</strong>' },
+      { type:'steps', label:'Isolation process', steps: [
+        { n:'1', text:'<strong>Reproduce the error</strong> in isolation — separate file, no other dependencies.' },
+        { n:'2', text:'<strong>Remove code line by line</strong> until the error disappears. The last removed line is likely the cause.' },
+        { n:'3', text:'<strong>Identify the boundary.</strong> Is it your code, a library, or the environment?' },
+        { n:'4', text:'<strong>Write the minimal reproduction.</strong> 5-20 lines that trigger the exact error.' },
+        { n:'5', text:'<strong>Now ask Claude</strong> with this specific context.' },
+      ]},
+      { type:'highlight', variant:'success', title:'Minimal Reproduction = Better Answer', text:'A 15-line minimal reproduction gets Claude a specific, correct answer in one pass. A 300-line file dump gets Claude a generic answer that may not apply to your actual problem. Isolation is the most important debugging skill.' },
+    ]
+  },
+  '5-1': {
+    title: 'Using Artifacts Effectively',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'Artifacts as Deliverables', content:'In Claude.ai, artifacts are the output box that separates generated content from conversation. Think of them as the deliverable, not the discussion. Ask Claude to put final code in the artifact and explanations in the chat — not mixed together.' },
+      { type:'ba', label:'Mixed output vs artifact-ready request', before:'"create a utility function for date formatting"', after:`Create a date formatting utility function.
+Output (artifact): The function only — no explanation in the code.
+Chat response: Briefly explain the approach taken and any edge cases handled.
+The artifact should be copy-paste ready, no modifications needed.`, annotation:'This separates what you keep (artifact) from what you read once (explanation). You get a clean function in the artifact and context in the chat — not a mixture of both that you have to manually parse.' },
+      { type:'highlight', variant:'tip', title:'Iteration Pattern', text:'Make changes by saying "update the artifact to also handle timezone offsets" rather than asking Claude to rewrite. This preserves what works and changes only what you specify.' },
+    ]
+  },
+  '5-2': {
+    title: 'Versioning Prompts',
+    type: 'Guide',
+    sections: [
+      { type:'explainer', label:'Prompts Are Code', content:'Your best prompts should be saved, versioned, and iterated. A prompt that reliably produces good output is an asset. Treat it like a configuration file — track what changed, why it changed, and what result the change produced.' },
+      { type:'code', label:'Simple prompt versioning format', content:`// PROMPT: TypeScript Component Generator
+// VERSION: 3
+// CHANGED: Added "no default exports" rule (v2 kept using them)
+// RESULT: Consistent named exports now
+
+You are a senior TypeScript/React developer.
+Task: [TASK]
+Output: Single .tsx file. Named exports only. No default exports.
+Constraints:
+- Strict TypeScript (no any)
+- Props interface must be exported
+- No inline styles — CSS Modules only
+- ARIA labels on all interactive elements` },
+      { type:'highlight', variant:'info', title:'What to Track', text:'Track: what you changed, what problem it solved, and what result it produced. Three sentences per version is enough. A prompt changelog tells you which constraints were added reactively (because Claude got it wrong) and which were proactive.' },
+    ]
+  },
+  '5-3': {
+    title: 'Iterative Refinement Loop',
+    type: 'Practice',
+    sections: [
+      { type:'explainer', label:'Iteration Is the Workflow', content:'Almost no output is perfect on the first pass. The real skill is <strong>knowing how to iterate</strong> — what to change in the prompt to get a different result, and how to direct Claude\'s refinement without rewriting everything.' },
+      { type:'steps', label:'The refinement loop', steps: [
+        { n:'1', text:'<strong>Get a first draft.</strong> Send your structured prompt, evaluate output.' },
+        { n:'2', text:'<strong>Identify gaps.</strong> What is wrong? Too long? Wrong approach? Missing feature?' },
+        { n:'3', text:'<strong>Add a constraint</strong> that rules out the wrong behavior. Do not just say "try again".' },
+        { n:'4', text:'<strong>Ask for targeted change.</strong> "Update the error handling to return null instead of throwing".' },
+        { n:'5', text:'<strong>Lock what works.</strong> "Keep everything else the same, only change X".' },
+      ]},
+      { type:'ba', label:'Bad iteration vs good iteration', before:'"this isn\'t right, try again"', after:`The output is almost correct. One issue:
+The error case throws an exception instead of returning null.
+Update only the catch block to return null instead of throwing.
+Keep all other logic identical.`, annotation:'"Try again" gives Claude nothing to work with. The specific version identifies the exact problem, the exact location, the exact desired behavior, and protects everything that works.' },
+    ]
+  },
+  '5-4': {
+    title: 'Code Validation Checklists',
+    type: 'Tool',
+    sections: [
+      { type:'explainer', label:'Make Claude Self-Validate', content:'Instead of reviewing Claude\'s output yourself, ask Claude to validate its own output against a checklist before responding. This catches common issues before they reach you and forces Claude to apply your standards.' },
+      { type:'code', label:'Self-validation prompt suffix', content:`After writing the code, validate it against this checklist.
+Report the result for each item:
+
+□ Types: No 'any' used
+□ Errors: All errors handled explicitly
+□ Edge cases: null, undefined, empty array handled
+□ Accessibility: ARIA labels on interactive elements
+□ Security: No eval(), no innerHTML with untrusted input
+□ Format: Max 50 lines
+□ Tests: At least 3 test cases provided
+
+If any item fails, fix the code before responding.` },
+      { type:'highlight', variant:'success', title:'Self-Validation Works', text:'Claude is good at checking its own output against explicit criteria. This is not foolproof — it still misses things — but it eliminates the most common and obvious issues before you ever read a line.' },
+    ]
+  },
+  '6-1': {
+    title: 'System Prompt Engineering',
+    type: 'Advanced',
+    sections: [
+      { type:'explainer', label:'System Prompts Define Identity', content:'A system prompt is not a longer user prompt. It is a <strong>persistent behavioral contract</strong>. Every response Claude gives will be shaped by the system prompt. This makes it powerful — and means mistakes in the system prompt are multiplied across every interaction.' },
+      { type:'code', label:'System prompt architecture', content:`## IDENTITY
+[Who Claude is. Role, expertise, voice.]
+
+## SCOPE
+[What Claude will and will not do.]
+
+## OUTPUT FORMAT
+[Default response structure for all responses.]
+
+## BEHAVIORAL RULES
+ALWAYS: [non-negotiable behaviors]
+NEVER: [hard prohibitions]
+
+## EDGE CASE HANDLING
+[What to do when the request is unclear, out of scope, or ambiguous.]
+
+## TONE & STYLE
+[Vocabulary level, formality, verbosity, examples.]` },
+      { type:'highlight', variant:'warning', title:'Test Every Rule', text:'Every rule you write in a system prompt should be tested. Try to break it. If "NEVER use var" does not hold up when asked "show me an example of var vs let", the rule needs strengthening.' },
+    ]
+  },
+  '6-2': {
+    title: 'Guardrails Design',
+    type: 'Advanced',
+    sections: [
+      { type:'explainer', label:'Guardrails Are Boundaries', content:'Guardrails define what Claude will and will not do in a specific deployment. Unlike casual constraints, guardrails are designed to be robust — they should hold even when users try to work around them through unusual requests.' },
+      { type:'code', label:'Guardrail patterns', content:`// Scope guardrail
+"You only help with [domain]. If asked about anything else, say:
+'I specialize in [domain] and can\'t help with that.'"
+
+// Format guardrail
+"Always respond in JSON. If you cannot, explain why in JSON:
+{ 'error': 'Could not format response as JSON because...' }"
+
+// Safety guardrail
+"Before providing any code that modifies the filesystem or network,
+state the risk explicitly and ask for confirmation."
+
+// Escalation guardrail
+"If you are not confident in an answer (>80%), say:
+'I\'m not fully confident — please verify this before using it.'"` },
+      { type:'highlight', variant:'info', title:'Guardrails vs Constraints', text:'Constraints are what you want Claude to do. Guardrails are what you want Claude to not do even when asked. Both are necessary — constraints drive quality, guardrails prevent failure modes.' },
+    ]
+  },
+  '6-3': {
+    title: 'Memory Shaping Techniques',
+    type: 'Advanced',
+    sections: [
+      { type:'explainer', label:'Claude Has No Native Memory', content:'Each conversation starts fresh. Claude does not remember previous sessions. But within a conversation, you can shape what Claude "knows" by front-loading context — <strong>memory shaping is providing structured context at the start of every conversation.</strong>' },
+      { type:'code', label:'Memory shaping message template', content:`## My Project Context
+Project: [NAME]
+Stack: [TECHNOLOGIES]
+Architecture: [BRIEF DESCRIPTION]
+Coding standards: [LINK OR INLINE]
+Current sprint: [GOAL]
+
+## My Preferences
+- I prefer [STYLE]
+- I never want [THING]
+- Always [RULE]
+
+## Active Files
+[Key file names and their purposes]
+
+--- START OF SESSION ---
+[Your actual question]` },
+      { type:'highlight', variant:'tip', title:'Use a Saved Template', text:'Keep your memory shaping block in a text file or snippet manager. Paste it at the start of every new Claude conversation. It takes 10 seconds and eliminates 10 minutes of re-establishing context.' },
+    ]
+  },
+  '6-4': {
+    title: 'Deterministic Outputs',
+    type: 'Advanced',
+    sections: [
+      { type:'explainer', label:'What Deterministic Means', content:'A deterministic prompt produces the same structure every time — even if the specific content changes. You cannot fully control Claude\'s randomness, but you can make the <strong>format and structure predictable</strong> through tight output specifications.' },
+      { type:'ba', label:'Non-deterministic vs deterministic prompt', before:'"review this PR and tell me if it\'s good"', after:`Review this PR. Respond in EXACTLY this format, no deviation:
+
+VERDICT: [APPROVE / REQUEST_CHANGES / NEEDS_DISCUSSION]
+SCORE: [1-10]
+
+ISSUES:
+- [SEVERITY: critical/major/minor] [location]: [issue]
+(repeat for each issue, max 10)
+
+POSITIVES:
+- [what is done well]
+(max 3)
+
+ONE_LINER: [single sentence summary]`, annotation:'The first gets a different format every review. The second produces the same structure every time — you can read it in 10 seconds, compare across PRs, and even parse it programmatically.' },
+      { type:'highlight', variant:'success', title:'The Reliability Payoff', text:'Once you have a deterministic output format, you can build workflows around it: auto-parse reviews, generate changelogs, track issue patterns over time. Structured output is the foundation of AI-assisted workflows.' },
+    ]
+  },
+  '6-5': {
+    title: 'Production-Ready Prompting',
+    type: 'Advanced',
+    sections: [
+      { type:'explainer', label:'Production ≠ Demo', content:'A prompt that works in a demo may fail in production because: edge cases were not tested, the format breaks when content is unusual, the output has no fallback for errors, or the constraints are too loose for real data.' },
+      { type:'steps', label:'Production prompt checklist', steps: [
+        { n:'1', text:'<strong>Test with edge cases:</strong> empty input, null values, very long input, special characters.' },
+        { n:'2', text:'<strong>Add a fallback:</strong> "If you cannot complete this task, respond with {error: reason}."' },
+        { n:'3', text:'<strong>Pin the format:</strong> If parsing the output, add: "Do not deviate from this format."' },
+        { n:'4', text:'<strong>Set confidence threshold:</strong> "If unsure, say so instead of guessing."' },
+        { n:'5', text:'<strong>Document your prompt:</strong> Write down what it does, what it should not do, and known limitations.' },
+      ]},
+      { type:'highlight', variant:'warning', title:'Never Trust Blindly', text:'Claude output in production should always go through a validation layer. Even a well-crafted prompt will fail on unexpected input eventually. Parse the output, validate the structure, and handle the failure case.' },
+    ]
+  },
+  '7-1': { title:'Scenario-Based Tasks', type:'Scenario', sections:[
+    { type:'explainer', label:'Learn by Doing', content:'The best way to internalize prompt engineering is to work through real scenarios. Each scenario below gives you a real-world context and asks you to write a complete prompt. Then compare with the suggested approach.' },
+    { type:'highlight', variant:'info', title:'Scenario 1: API Client', text:'You need a TypeScript function that fetches paginated user data from a REST API. It should handle rate limiting (retry after 1 second), return typed data, and not throw — instead return a Result type.' },
+    { type:'highlight', variant:'info', title:'Scenario 2: Data Migration', text:'You have a JSON file with 10,000 user records in the old format. You need a Node.js script that reads the file, transforms each record to the new schema, validates it, and writes to a new file. Handle errors per-record.' },
+    { type:'highlight', variant:'tip', title:'How to Practice', text:'Write your prompt in the Prompt Lab, then evaluate it against the quality checklist in Practice > Checklist. Look for: is the role clear? Is the output format specified? Are edge cases covered in the constraints?' },
+  ]},
+  '7-2': { title:'Prompt Challenges', type:'Challenge', sections:[
+    { type:'explainer', label:'Challenge Yourself', content:'The following challenges get progressively harder. Each one has a specific constraint that makes the prompting non-trivial. Try each one in the Prompt Lab before reading the guidance.' },
+    { type:'highlight', variant:'warning', title:'Challenge 1: No Code Output', text:'Ask Claude to review a function for performance issues without asking it to write any code — analysis only, in plain English, structured as: Issue / Why it matters / What to investigate.' },
+    { type:'highlight', variant:'warning', title:'Challenge 2: Teach a Concept', text:'Ask Claude to explain async/await to someone who knows callbacks, in exactly 5 bullet points, each starting with a verb, with one code example per point.' },
+    { type:'highlight', variant:'warning', title:'Challenge 3: Constrained Refactor', text:'Ask Claude to refactor a function to be more readable using exactly one technique — no other changes. The technique: extract one helper function. Nothing else should change.' },
+  ]},
+  '7-3': { title:'Improve This Prompt', type:'Exercise', sections:[
+    { type:'explainer', label:'Prompt Editing is a Skill', content:'Go to Practice > Exercises to try the interactive "Improve This Prompt" exercise. The goal is to take a weak prompt and transform it into a structured one with role, task, output format, and constraints.' },
+    { type:'highlight', variant:'tip', title:'What to Look For', text:'Ask: Does this prompt specify who Claude is? Does it say exactly what to produce? Does it define the output format? Does it list at least 2 constraints? Does it pin the technology? If any answer is "no", the prompt needs work.' },
+    { type:'code', label:'Quick self-scoring rubric', content:`Role defined:         worth 2 points
+Task specific:        worth 3 points
+Output format:        worth 2 points
+Tech specified:       worth 1 point
+2+ constraints:       worth 2 points
+─────────────────────────────────
+10 points = production-ready prompt
+7-9 = good, minor gaps
+4-6 = functional but inconsistent
+0-3 = needs significant work` },
+  ]},
+  '7-4': { title:'Structured Response Validator', type:'Tool', sections:[
+    { type:'explainer', label:'Validate Before You Ship', content:'After getting output from Claude, validate it before using it. The Practice > Checklist tab gives you two checklists: one for the prompt quality and one for the output quality. Run both before copy-pasting any generated code.' },
+    { type:'steps', label:'Post-generation validation steps', steps: [
+      { n:'1', text:'<strong>Does it match the format</strong> you specified in the output section?' },
+      { n:'2', text:'<strong>Does it violate any constraint?</strong> Check ALWAYS/NEVER rules explicitly.' },
+      { n:'3', text:'<strong>Does it handle edge cases?</strong> null, empty, max length.' },
+      { n:'4', text:'<strong>Can you read it in 60 seconds?</strong> If not, it may be over-engineered.' },
+      { n:'5', text:'<strong>Would it pass a code review?</strong> Check naming, comments, structure.' },
+    ]},
+  ]},
+  '8-1': { title:'Interactive Prompt Builder', type:'Tool', sections:[
+    { type:'explainer', label:'Use the Lab', content:'Head to the Prompt Lab tab to use the interactive builder. Select a template type to load a starting structure, then customize each field. The live preview updates as you type.' },
+    { type:'highlight', variant:'info', title:'Template Types Available', text:'Code Generation, Debugging, Refactoring, Code Review, Code Explanation, and System Prompt. Each loads a pre-filled structure tailored to that use case.' },
+    { type:'highlight', variant:'tip', title:'Save Your Best Prompts', text:'Once you have a prompt that works well for a repeated task, save it using the Save button. It persists in your browser. Build a library of reliable prompts for your most common tasks.' },
+  ]},
+  '8-2': { title:'Editable Template Blocks', type:'Tool', sections:[
+    { type:'explainer', label:'Templates as Scaffolding', content:'Each template in the Prompt Lab is a scaffold — a starting point, not a final answer. Customize the role to your actual tech stack, the constraints to your actual code style, and the output format to what you actually need.' },
+    { type:'code', label:'Template customization process', content:`1. Select template type (e.g. "Code Generation")
+2. Replace [ROLE] with your specific role
+   e.g. "Senior Vue 3 developer with Pinia"
+3. Fill in the task with your actual task
+4. Update output format to your file type
+5. Replace generic constraints with your lint rules
+6. Preview updates automatically
+7. Copy and use` },
+  ]},
+  '8-3': { title:'Copy-Ready Format System', type:'Guide', sections:[
+    { type:'explainer', label:'The Copy-Ready Goal', content:'A copy-ready prompt is one you can paste into Claude and get a usable result without editing the output. This is the endpoint of all the techniques in this guide: prompts so well-specified that the output needs no cleanup.' },
+    { type:'steps', label:'Reaching copy-ready quality', steps: [
+      { n:'1', text:'Save a prompt. Use it. Note what needed fixing in the output.' },
+      { n:'2', text:'Add a constraint that prevents the issue. Increment your version number.' },
+      { n:'3', text:'Use again. If the output still needs fixing, repeat.' },
+      { n:'4', text:'After 3-5 iterations, most prompts reach copy-ready quality.' },
+      { n:'5', text:'Document the final prompt in your library. Share it with your team.' },
+    ]},
+    { type:'highlight', variant:'success', title:'You Are Ready', text:'If you have worked through all 8 modules, you have the full toolkit: structured prompts, constraint design, output format specification, iteration technique, and a lab to practice in. The rest is repetition and refinement.' },
+  ]},
+};
+
+/* ═══════════════════════════════════════
+   MODULE DATA
+═══════════════════════════════════════ */
+const MODULES = [
+  { id:1, title:'Foundations', sub:'What Claude is & how it thinks', icon:'🧠', color:'#8b9fff', bg:'rgba(139,159,255,0.12)', tags:['Concept','Mental Model','Prompts'],
+    concepts:[
+      { icon:'💡', title:'Claude is a reasoning model, not a search engine', body:'It generates new content by reasoning from your prompt. This makes output quality directly proportional to prompt quality.' },
+      { icon:'🎯', title:'Prompt structure creates predictability', body:'Role + Task + Output Format + Constraints = a prompt Claude can answer consistently and correctly every time.' },
+    ],
+    lessons:[{id:'1-1',title:'What is Claude Code?',type:'Concept'},{id:'1-2',title:'How Claude thinks about code',type:'Theory'},{id:'1-3',title:'Prompt structure fundamentals',type:'Guide'},{id:'1-4',title:'System vs user prompts',type:'Guide'},{id:'1-5',title:'Constraints and clarity',type:'Practice'}]
+  },
+  { id:2, title:'Prompt Engineering', sub:'Writing effective coding prompts', icon:'✏️', color:'#b89dfc', bg:'rgba(184,157,252,0.12)', tags:['Prompting','Format','Constraints'],
+    concepts:[
+      { icon:'⚡', title:'One task per prompt beats bundled requests', body:'Asking Claude to do five things at once produces five mediocre results. One focused task produces one excellent result.' },
+      { icon:'🔒', title:'Constraints are definitions of success', body:'Without constraints, Claude picks defaults. Constraints remove every decision Claude should not be making for you.' },
+    ],
+    lessons:[{id:'2-1',title:'Writing effective coding prompts',type:'Guide'},{id:'2-2',title:'Defining output format',type:'Guide'},{id:'2-3',title:'Using constraints strategically',type:'Guide'},{id:'2-4',title:'Reducing hallucinations',type:'Theory'},{id:'2-5',title:'Structured output strategies',type:'Practice'}]
+  },
+  { id:3, title:'Claude for Web Dev', sub:'HTML, CSS, PWA fundamentals', icon:'🌐', color:'#3ee8a8', bg:'rgba(62,232,168,0.12)', tags:['HTML','CSS','PWA','A11y'],
+    concepts:[
+      { icon:'♿', title:'Accessibility is opt-in — make it explicit', body:'Claude will not add ARIA, keyboard navigation, or focus management unless you specifically ask. List your accessibility requirements as constraints.' },
+      { icon:'📱', title:'Specify your CSS system before writing any CSS', body:'Naming convention, unit system, spacing scale — these must be defined upfront or Claude picks incompatible defaults.' },
+    ],
+    lessons:[{id:'3-1',title:'HTML generation patterns',type:'Guide'},{id:'3-2',title:'CSS systems with Claude',type:'Guide'},{id:'3-3',title:'Accessibility-first prompting',type:'Guide'},{id:'3-4',title:'PWA fundamentals prompts',type:'Practice'},{id:'3-5',title:'Single-file architecture',type:'Advanced'}]
+  },
+  { id:4, title:'Backend & Logic', sub:'Refactoring, debugging, explaining', icon:'⚙️', color:'#ffaa60', bg:'rgba(255,170,96,0.12)', tags:['Debug','Refactor','Explain'],
+    concepts:[
+      { icon:'🔬', title:'Isolate before you escalate', body:'Reduce every bug to a 5-20 line reproduction before asking Claude. You often find the bug during isolation.' },
+      { icon:'📋', title:'Refactoring ≠ rewriting — make it explicit', body:'Always include "preserve all existing behavior" in refactoring prompts or Claude will improve things you did not ask it to touch.' },
+    ],
+    lessons:[{id:'4-1',title:'Code explanation patterns',type:'Guide'},{id:'4-2',title:'Refactoring with Claude',type:'Guide'},{id:'4-3',title:'Debugging prompt structures',type:'Practice'},{id:'4-4',title:'Error isolation techniques',type:'Advanced'}]
+  },
+  { id:5, title:'Workflow Optimization', sub:'Artifacts, versioning, iteration', icon:'🔄', color:'#f87ec8', bg:'rgba(248,126,200,0.12)', tags:['Artifacts','Versioning','Iteration'],
+    concepts:[
+      { icon:'📁', title:'Treat prompts as code — version them', body:'Your best prompts are assets. Save them, version them, and iterate. A v3 prompt that took 3 cycles to get right is worth more than starting over each time.' },
+      { icon:'🎯', title:'Iteration = add constraint, not "try again"', body:'"Try again" gives Claude nothing. Every refinement should add or change a specific constraint based on what was wrong.' },
+    ],
+    lessons:[{id:'5-1',title:'Using artifacts effectively',type:'Guide'},{id:'5-2',title:'Versioning prompts',type:'Guide'},{id:'5-3',title:'Iterative refinement loop',type:'Practice'},{id:'5-4',title:'Code validation checklists',type:'Tool'}]
+  },
+  { id:6, title:'Advanced Usage', sub:'System prompts, guardrails, memory', icon:'🔬', color:'#38bdf8', bg:'rgba(56,189,248,0.12)', tags:['System','Guardrails','Memory'],
+    concepts:[
+      { icon:'🏗️', title:'System prompts are behavioral contracts', body:'Every rule in a system prompt applies to every response. Mistakes here multiply. Test every rule you write.' },
+      { icon:'🧠', title:'Memory shaping = front-loading context', body:'Claude forgets between sessions. Start every session with a structured context block covering project, stack, and preferences.' },
+    ],
+    lessons:[{id:'6-1',title:'System prompt engineering',type:'Advanced'},{id:'6-2',title:'Guardrails design',type:'Advanced'},{id:'6-3',title:'Memory shaping techniques',type:'Advanced'},{id:'6-4',title:'Deterministic outputs',type:'Advanced'},{id:'6-5',title:'Production-ready prompting',type:'Advanced'}]
+  },
+  { id:7, title:'Practice Mode', sub:'Scenarios, challenges, validators', icon:'⚡', color:'#facc15', bg:'rgba(250,204,21,0.12)', tags:['Scenarios','Challenges','Validate'],
+    concepts:[
+      { icon:'🏋️', title:'Practice with real scenarios', body:'Abstract knowledge becomes skill through application. Use the scenarios in Practice tab to apply each technique in a realistic context.' },
+    ],
+    lessons:[{id:'7-1',title:'Scenario-based tasks',type:'Scenario'},{id:'7-2',title:'Prompt challenges',type:'Challenge'},{id:'7-3',title:'Improve this prompt',type:'Exercise'},{id:'7-4',title:'Structured response validator',type:'Tool'}]
+  },
+  { id:8, title:'Prompt Lab', sub:'Builder, templates, copy-ready', icon:'⚗️', color:'#e879f9', bg:'rgba(232,121,249,0.12)', tags:['Builder','Templates','Tools'],
+    concepts:[
+      { icon:'🛠️', title:'Build a prompt library for your stack', body:'The Prompt Lab lets you save prompts. Build a library of 5-10 go-to prompts for your most common tasks. This is the end goal of the entire course.' },
+    ],
+    lessons:[{id:'8-1',title:'Interactive prompt builder',type:'Tool'},{id:'8-2',title:'Editable template blocks',type:'Tool'},{id:'8-3',title:'Copy-ready format system',type:'Guide'}]
+  }
+];
+
+const PROMPT_CHECKLIST_ITEMS = [
+  'Role / persona is explicitly defined',
+  'Task is specific — one action, not several',
+  'Output format is defined (file type, structure, length)',
+  'Technology and version are specified',
+  'At least 2 ALWAYS constraints included',
+  'At least 2 NEVER constraints included',
+  'Fallback behavior is defined ("if unsure, say so")',
+  'Context is limited to only what Claude needs',
+  'Format request prevents preamble or filler text',
+];
+
+const CODE_CHECKLIST_ITEMS = [
+  'Output matches the format I specified',
+  'No constraints were violated (check each one)',
+  'Edge cases handled: null, undefined, empty',
+  'No "any" or untyped variables (if TypeScript)',
+  'Accessibility requirements met (if UI)',
+  'No external dependencies I did not approve',
+  'Error handling is explicit and correct',
+  'Readable in 60 seconds without explanation',
+];
+
+const GLOSSARY = [
+  { term:'System Prompt', def:'Instructions sent before the conversation that define Claude\'s persistent identity, behavior rules, and response format. Applies to every response in the session.', example:'## IDENTITY\nYou are a senior TypeScript developer.\nNEVER use \'any\' type.\nALWAYS add JSDoc to exports.' },
+  { term:'User Prompt', def:'The message you send each conversation turn. Contains the immediate task, input data, and turn-specific instructions.', example:'"Refactor the fetchUser() function to use async/await. Input: [code]. Preserve the function signature."' },
+  { term:'Hallucination', def:'When Claude generates confident-sounding but factually incorrect output — such as API methods that do not exist, wrong function signatures, or invented package names.', example:'Claude might invent React.useEvent() — a hook that was proposed but never released. Pinning versions and using allowlists prevents this.' },
+  { term:'Constraint', def:'An explicit rule Claude must follow when generating output. Constraints can be positive (ALWAYS do X) or negative (NEVER do Y). They eliminate ambiguity and make outputs predictable.', example:'ALWAYS: use named exports\nNEVER: use var\nNEVER: use inline styles' },
+  { term:'Deterministic Output', def:'Output that has the same structure every time, regardless of content. Achieved by specifying an exact output format template that Claude must follow without deviation.', example:'Respond ONLY in this format:\nVERDICT: [APPROVE/REJECT]\nISSUES: [list]\nSUMMARY: [one sentence]' },
+  { term:'Prompt Engineering', def:'The practice of designing, testing, and iterating on prompts to reliably produce high-quality, consistent outputs from a language model.', example:'v1: "review my code" → inconsistent\nv2: added format template → consistent structure\nv3: added severity levels → actionable output' },
+  { term:'Context Window', def:'The total amount of text Claude can process in a single interaction — your prompt plus its response. Larger context does not mean better output; relevant context matters more than complete context.', example:'Including a 500-line file to ask about one function wastes context and dilutes focus. Paste only the relevant function.' },
+  { term:'Minimal Reproduction', def:'The smallest possible code snippet that reliably triggers the bug or behavior you are asking about. Essential for effective debugging prompts.', example:'Instead of pasting 300 lines, extract the 10 lines that fail. This often reveals the bug before Claude even sees it.' },
+  { term:'Role Priming', def:'Starting a prompt with "You are a [specific role]..." to calibrate Claude\'s assumed expertise, vocabulary, and what tradeoffs it considers obvious.', example:'"You are a senior security engineer" vs "You are a junior developer" produces very different code reviews of the same snippet.' },
+  { term:'Output Format', def:'The structure, length, and presentation style of Claude\'s response. Explicit format specifications prevent Claude from choosing a default that does not match your needs.', example:'"Output: JSON only. Schema: {issues: [{line, severity, message}]}. No markdown, no explanation."' },
+  { term:'Iterative Refinement', def:'The process of improving a prompt by adding or changing constraints based on what was wrong with the previous output. "Try again" is not refinement — adding a specific constraint is.', example:'Output used var → add "NEVER use var". Output was too long → add "Max 30 lines". Output lacked types → add "TypeScript strict mode".' },
+  { term:'Guardrail', def:'A hard behavioral boundary in a system prompt that prevents certain outputs or behaviors, even when users try to work around it with unusual requests.', example:'"If asked to do anything outside [domain], respond: \'I specialize in [domain] and cannot help with that.\'"' },
+];
+
+const TEMPLATES = {
+  'code-gen':{ role:'Senior [language] developer', task:'Create a [component/function] that [specific behavior]', output:'Single function only — no external libs, annotated, max [N] lines', constraints:'No frameworks, ES2022, accessible if UI, pure function if logic', context:'This will be used in [context/environment]' },
+  'debug':{ role:'Expert [language] debugger', task:'Identify and fix the bug in the code snippet below', output:'Fixed code + 2-sentence root cause explanation', constraints:'Fix only the failing section — do not rewrite the whole file', context:'Error: [paste exact error message here]\nRuntime: [version]' },
+  'refactor':{ role:'Senior software engineer focused on clean code', task:'Refactor the provided code for [readability / performance / structure]', output:'Refactored code + bullet-point list of structural changes made', constraints:'Preserve all existing behavior exactly. Do not add or remove functionality.', context:'Language: [X], Runtime: [Y]' },
+  'review':{ role:'Principal engineer doing a thorough code review', task:'Review the code below for bugs, security issues, and best practices', output:'Structured list: CRITICAL / WARNING / SUGGESTION — one per finding. Max 10 items.', constraints:'Focus on [security/performance/accessibility]. No rewriting — only identify and explain.', context:'This code handles [user input / auth / payments / etc.]' },
+  'explain':{ role:'Senior developer teaching a junior engineer', task:'Explain what this code does and why it is written this way', output:'Plain English + annotated code. Max 200 words explanation.', constraints:'Assume reader knows [language] basics. Explain the "why", not just the "what".', context:'Audience background: [frontend / backend / beginner]' },
+  'system':{ role:'You are a specialized [domain] AI assistant', task:'Help users with [specific task types only]', output:'Always respond in: [format]. Max [N] words per response.', constraints:'NEVER: [list]. ALWAYS: [list]. When unsure: say so explicitly.', context:'Operating context: [product / team / use case]' },
+};
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let state = { completedModules:[], completedLessons:[], checklistState:{}, savedTemplates:[], settings:{ dark:true, concepts:true } };
+let currentLessonId = null;
+
+function loadState() {
+  try { const s = localStorage.getItem('ccg2_state'); if(s) state = {...state,...JSON.parse(s)}; } catch(e){}
+  applySettings();
+}
+function saveState() {
+  try { localStorage.setItem('ccg2_state', JSON.stringify(state)); } catch(e){}
+}
+
+/* ═══════════════════════════════════════
+   NAV
+═══════════════════════════════════════ */
+function goToPage(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>{b.classList.remove('active');b.removeAttribute('aria-current')});
+  document.getElementById('page-'+page).classList.add('active');
+  const btn = document.querySelector(`[data-page="${page}"]`);
+  if(btn){btn.classList.add('active');btn.setAttribute('aria-current','page')}
+  document.getElementById('main').scrollTop=0;
+}
+function switchTab(btn, panelId) {
+  const section = btn.closest('section');
+  section.querySelectorAll('.tab-btn').forEach(t=>{t.classList.remove('active');t.setAttribute('aria-selected','false')});
+  btn.classList.add('active');btn.setAttribute('aria-selected','true');
+  section.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(panelId).classList.add('active');
+}
+
+/* ═══════════════════════════════════════
+   HOME RENDER
+═══════════════════════════════════════ */
+function renderHome() {
+  const list = document.getElementById('home-modules-list');
+  list.innerHTML = MODULES.map(m=>{
+    const done = state.completedModules.includes(m.id);
+    const lessons_done = m.lessons.filter(l=>state.completedLessons.includes(l.id)).length;
+    const status = done?'status-done':(lessons_done>0?'status-active':'status-locked');
+    const statusTxt = done?'✓ Done':(lessons_done>0?`${lessons_done}/${m.lessons.length}`:'Start');
+    return `<button class="module-row" onclick="goToPage('learn')" aria-label="Module ${m.id}: ${m.title}">
+      <div class="mod-icon" style="background:${m.bg};color:${m.color}">${m.icon}</div>
+      <div><div class="mod-name">${m.title}</div><div class="mod-desc">${m.sub}</div></div>
+      <span class="mod-status ${status}">${statusTxt}</span>
+    </button>`;
+  }).join('');
+  updateProgress();
+}
+function updateProgress() {
+  const done = state.completedModules.length;
+  const lessonsDone = state.completedLessons.length;
+  const totalLessons = MODULES.reduce((a,m)=>a+m.lessons.length,0);
+  const pct = Math.round((done/MODULES.length)*100);
+  document.getElementById('main-progress-bar').style.width=pct+'%';
+  document.getElementById('progress-pct').textContent=pct+'%';
+  document.getElementById('progress-bar-aria').setAttribute('aria-valuenow',pct);
+  document.getElementById('stat-done').textContent=done;
+  document.getElementById('stat-lessons').textContent=lessonsDone;
+}
+
+/* ═══════════════════════════════════════
+   LEARN MODULES
+═══════════════════════════════════════ */
+function renderLearnModules() {
+  const list = document.getElementById('learn-modules-list');
+  list.innerHTML = MODULES.map(m=>{
+    const done = state.completedModules.includes(m.id);
+    return `<div class="module-accordion ${done?'completed':''}" id="macc-${m.id}" role="listitem">
+      <button class="module-header" aria-expanded="false" aria-controls="mbody-${m.id}" onclick="toggleModule(${m.id},this)" id="mhdr-${m.id}">
+        <div class="mod-num">${done?'✓':m.id}</div>
+        <div><div class="mod-header-title">${m.title}</div><div class="mod-header-sub">${m.lessons.length} lessons · ${m.sub}</div></div>
+        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="module-body" id="mbody-${m.id}" role="region" aria-labelledby="mhdr-${m.id}">
+        <div class="tag-row">${m.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        ${m.concepts&&m.concepts.length?`<div class="concept-strip">${m.concepts.map((c,ci)=>`
+          <div class="concept-card">
+            <button class="concept-card-header" aria-expanded="false" onclick="toggleConcept(this)" aria-label="${c.title}">
+              <div class="concept-icon">${c.icon}</div>
+              <span class="concept-card-title">${c.title}</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;transition:transform 0.2s;color:var(--text-secondary)" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="concept-card-body">${c.body?`<p class="concept-text">${c.body}</p>`:''}</div>
+          </div>`).join('')}</div>`:''}
+        <div class="lesson-list">${m.lessons.map(l=>{
+          const ldone = state.completedLessons.includes(l.id);
+          const hasContent = !!LESSON_CONTENT[l.id];
+          return `<button class="lesson-item" onclick="openLesson('${l.id}',${m.id})" aria-label="Open lesson: ${l.title}">
+            <div class="lesson-check ${ldone?'done':''}" aria-hidden="true">${ldone?`<svg width="10" height="8" viewBox="0 0 10 8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 4 7 9 1"/></svg>`:''}</div>
+            <span class="lesson-title ${ldone?'done':''}">${l.title}</span>
+            <span class="lesson-type">${l.type}</span>
+          </button>`;
+        }).join('')}</div>
+        <button class="module-complete-btn ${done?'done':''}" onclick="completeModule(${m.id})">${done?'✓ Module Complete':'Mark Module Complete'}</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleModule(id, btn) {
+  const body = document.getElementById('mbody-'+id);
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.module-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.module-header').forEach(b=>b.setAttribute('aria-expanded','false'));
+  if(!isOpen){body.classList.add('open');btn.setAttribute('aria-expanded','true')}
+}
+function toggleConcept(btn) {
+  const body = btn.nextElementSibling;
+  const chevron = btn.querySelector('svg');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  btn.setAttribute('aria-expanded',String(!isOpen));
+  if(chevron) chevron.style.transform = isOpen?'':'rotate(180deg)';
+}
+function completeModule(id) {
+  if(!state.completedModules.includes(id)){state.completedModules.push(id);showToast('Module '+id+' complete! 🎉')}
+  else{state.completedModules=state.completedModules.filter(m=>m!==id);showToast('Module marked incomplete')}
+  saveState();renderLearnModules();renderHome();
+}
+
+/* ═══════════════════════════════════════
+   LESSON DETAIL SCREEN
+═══════════════════════════════════════ */
+function openLesson(lessonId, moduleId) {
+  const content = LESSON_CONTENT[lessonId];
+  const module = MODULES.find(m=>m.id===moduleId);
+  if(!content) return;
+  currentLessonId = lessonId;
+  const done = state.completedLessons.includes(lessonId);
+  document.getElementById('ls-title').textContent = content.title;
+  document.getElementById('ls-module-name').textContent = module?module.title:'';
+  document.getElementById('ls-type-badge').textContent = content.type;
+  const completeBtn = document.getElementById('ls-complete-btn');
+  completeBtn.textContent = done ? '✓ Completed' : 'Mark Complete ✓';
+  completeBtn.style.background = done ? 'rgba(62,232,168,0.15)' : '';
+  completeBtn.style.color = done ? '#3ee8a8' : '';
+  completeBtn.style.border = done ? '1px solid #3ee8a8' : '';
+  document.getElementById('ls-body').innerHTML = renderLessonContent(content);
+  document.getElementById('lesson-screen').classList.add('open');
+  document.getElementById('lesson-screen').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+function closeLesson() {
+  document.getElementById('lesson-screen').classList.remove('open');
+  document.body.style.overflow='';
+  currentLessonId=null;
+}
+function completeLessonFromScreen() {
+  if(!currentLessonId) return;
+  const done = state.completedLessons.includes(currentLessonId);
+  if(!done){state.completedLessons.push(currentLessonId);showToast('Lesson complete! ✓')}
+  else{state.completedLessons=state.completedLessons.filter(l=>l!==currentLessonId);showToast('Marked incomplete')}
+  saveState();
+  // Update button
+  const isDone = state.completedLessons.includes(currentLessonId);
+  const btn = document.getElementById('ls-complete-btn');
+  btn.textContent = isDone?'✓ Completed':'Mark Complete ✓';
+  btn.style.background = isDone?'rgba(62,232,168,0.15)':'';
+  btn.style.color = isDone?'#3ee8a8':'';
+  btn.style.border = isDone?'1px solid #3ee8a8':'';
+  renderLearnModules();renderHome();updateProgress();
+}
+
+function renderLessonContent(content) {
+  return content.sections.map(s=>{
+    switch(s.type) {
+      case 'explainer':
+        return `<div class="lesson-section">
+          <div class="lesson-section-label">${s.label}</div>
+          <p class="lesson-explainer">${s.content}</p>
+        </div>`;
+      case 'highlight':
+        return `<div class="highlight-box ${s.variant}">
+          <div class="highlight-title ${s.variant}">${s.variant==='tip'?'💡':s.variant==='warning'?'⚠️':s.variant==='success'?'✓':' ℹ'} ${s.title}</div>
+          <p class="highlight-text">${s.text}</p>
+        </div>`;
+      case 'code':
+        return `<div class="code-lesson">
+          <span class="cl-label">// ${s.label}</span>
+          <button class="copy-btn" onclick="copyCodeBlock(this)">Copy</button>${escHtml(s.content)}</div>`;
+      case 'ba':
+        return `<div class="lesson-section">
+          <div class="lesson-section-label">${s.label}</div>
+          <div class="ba-full">
+            <div class="ba-block ba-before"><span class="ba-label bad">✗ Weak</span>${escHtml(s.before)}</div>
+            <div class="ba-block ba-after"><span class="ba-label good">✓ Strong</span>${escHtml(s.after)}</div>
+          </div>
+          ${s.annotation?`<div class="ba-annotation">${s.annotation}</div>`:''}
+        </div>`;
+      case 'steps':
+        return `<div class="lesson-section">
+          <div class="lesson-section-label">${s.label}</div>
+          <div class="step-list">${s.steps.map(st=>`<div class="step-item"><div class="step-num">${st.n}</div><div class="step-text">${st.text}</div></div>`).join('')}</div>
+        </div>`;
+      default: return '';
+    }
+  }).join('');
+}
+function escHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function copyCodeBlock(btn) {
+  const block = btn.closest('.code-lesson,.code-block');
+  const nodes = [...block.childNodes].filter(n=>n.nodeType===3||(n.nodeType===1&&!n.classList.contains('cl-label')&&!n.classList.contains('code-label')&&!n.classList.contains('copy-btn')));
+  const text = nodes.map(n=>n.textContent).join('').trim();
+  navigator.clipboard.writeText(text).then(()=>{btn.textContent='✓ Copied';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied')},2000)}).catch(()=>{btn.textContent='✓';setTimeout(()=>{btn.textContent='Copy'},2000)});
+}
+
+/* ═══════════════════════════════════════
+   GLOSSARY
+═══════════════════════════════════════ */
+function renderGlossary() {
+  const el = document.getElementById('glossary-list');
+  if(!el)return;
+  el.innerHTML = GLOSSARY.map((g,i)=>`
+    <div class="glossary-item">
+      <button class="glossary-header" aria-expanded="false" onclick="toggleGlossary(this)" aria-label="${g.term}">
+        <span class="glossary-term">${g.term}</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="flex-shrink:0;transition:transform 0.2s;color:var(--text-secondary)" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="glossary-body" role="region">
+        <p class="glossary-def">${g.def}</p>
+        ${g.example?`<div class="glossary-example">${escHtml(g.example)}</div>`:''}
+      </div>
+    </div>`).join('');
+}
+function toggleGlossary(btn) {
+  const body = btn.nextElementSibling;
+  const chevron = btn.querySelector('svg');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open',!isOpen);
+  btn.setAttribute('aria-expanded',String(!isOpen));
+  if(chevron) chevron.style.transform = isOpen?'':'rotate(180deg)';
+}
+
+/* ═══════════════════════════════════════
+   CHECKLISTS
+═══════════════════════════════════════ */
+function renderChecklists() {
+  renderChecklist('prompt-checklist', PROMPT_CHECKLIST_ITEMS);
+  renderChecklist('code-checklist', CODE_CHECKLIST_ITEMS);
+}
+function renderChecklist(id, items) {
+  const el = document.getElementById(id); if(!el)return;
+  if(!state.checklistState[id]) state.checklistState[id]={};
+  el.innerHTML = items.map((item,i)=>{
+    const checked = state.checklistState[id][i];
+    return `<button class="check-item ${checked?'checked-item':''}" onclick="toggleCheck('${id}',${i})" role="checkbox" aria-checked="${!!checked}" aria-label="${item}">
+      <div class="check-box ${checked?'checked':''}" aria-hidden="true">${checked?`<svg width="10" height="8" viewBox="0 0 10 8" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><polyline points="1 4 4 7 9 1"/></svg>`:''}</div>
+      <span class="check-text">${item}</span>
+    </button>`;
+  }).join('');
+}
+function toggleCheck(listId,idx) {
+  if(!state.checklistState[listId])state.checklistState[listId]={};
+  state.checklistState[listId][idx]=!state.checklistState[listId][idx];
+  saveState();renderChecklists();
+}
+function resetChecklist(id) {
+  state.checklistState[id]={};saveState();renderChecklists();showToast('Checklist reset');
+}
+
+/* ═══════════════════════════════════════
+   EXERCISES
+═══════════════════════════════════════ */
+function showExerciseHint() {
+  const fb = document.getElementById('exercise-feedback');
+  fb.style.display='block';fb.style.background='rgba(139,159,255,0.08)';fb.style.border='1px solid rgba(139,159,255,0.3)';fb.style.color='var(--text-secondary)';fb.style.borderRadius='8px';fb.style.padding='12px';
+  fb.innerHTML='💡 <strong style="color:var(--text-primary)">Hint:</strong> A strong prompt needs five things: (1) <em>role</em> — "You are a senior HTML developer", (2) <em>task</em> — specific action, (3) <em>output format</em> — what structure to return, (4) <em>technology</em> — e.g. "HTML5, no JS", (5) <em>constraints</em> — at least 2 hard rules.';
+}
+function validateExercise() {
+  const val = document.getElementById('exercise-input').value.trim();
+  const fb = document.getElementById('exercise-feedback');
+  fb.style.display='block';fb.style.borderRadius='8px';fb.style.padding='12px';
+  if(val.length<50){fb.style.background='rgba(255,80,100,0.08)';fb.style.border='1px solid rgba(255,80,100,0.3)';fb.style.color='#ff6b80';fb.textContent='✗ Too short. A structured prompt should be at least 50 characters with role, task, format, and constraints.';return}
+  const checks=[
+    {test:/you are|as a|role:|persona:/i,label:'Role'},
+    {test:/task:|create|build|write|generate|make/i,label:'Task'},
+    {test:/output|format|return|respond|structure/i,label:'Output Format'},
+    {test:/no |never |without |constraint|only|max |must /i,label:'Constraint'},
+    {test:/html|css|js|javascript|typescript|react|python|node/i,label:'Technology'},
+  ];
+  const passed=checks.filter(c=>c.test.test(val));
+  const failed=checks.filter(c=>!c.test.test(val));
+  if(passed.length>=4){fb.style.background='rgba(62,232,168,0.08)';fb.style.border='1px solid rgba(62,232,168,0.3)';fb.style.color='#3ee8a8';fb.innerHTML=`✓ <strong>Great prompt!</strong> Detected: ${passed.map(p=>p.label).join(', ')}.${failed.length?` Consider also adding: ${failed.map(f=>f.label).join(', ')}.`:' All key elements present!'}`;
+  }else{fb.style.background='rgba(255,170,96,0.08)';fb.style.border='1px solid rgba(255,170,96,0.3)';fb.style.color='#ffaa60';fb.innerHTML=`⚠ Detected: <strong>${passed.map(p=>p.label).join(', ')||'none'}</strong>. Missing: <strong>${failed.map(f=>f.label).join(', ')}</strong>. Add more structure.`}
+}
+function buildConstraints() {
+  const always=document.getElementById('always-input').value.trim().split('\n').filter(Boolean);
+  const never=document.getElementById('never-input').value.trim().split('\n').filter(Boolean);
+  const out=document.getElementById('constraints-output');out.style.display='block';
+  if(!always.length&&!never.length){showToast('Add some rules first');return}
+  let text='';
+  if(always.length) text+='ALWAYS:\n'+always.map(a=>`  ✓ ${a}`).join('\n');
+  if(never.length) text+='\n\nNEVER:\n'+never.map(n=>`  ✗ ${n}`).join('\n');
+  out.innerHTML=`<div class="code-block" style="margin:0;position:relative"><span class="code-label">// Generated Constraint Block</span><button class="copy-btn" onclick="copyCode(this)">Copy</button>${escHtml(text)}</div>`;
+  showToast('Constraints generated!');
+}
+
+/* ═══════════════════════════════════════
+   CLIPBOARD
+═══════════════════════════════════════ */
+function copyCode(btn) {
+  const block = btn.closest('.code-block');
+  const text = [...block.childNodes].filter(n=>n.nodeType===3||(n.nodeType===1&&!n.classList.contains('code-label')&&!n.classList.contains('copy-btn'))).map(n=>n.textContent).join('').trim();
+  navigator.clipboard.writeText(text).then(()=>{btn.textContent='✓ Copied';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied')},2000)}).catch(()=>{btn.textContent='✓';setTimeout(()=>{btn.textContent='Copy'},2000)});
+}
+
+/* ═══════════════════════════════════════
+   PROMPT LAB
+═══════════════════════════════════════ */
+function loadTemplate() {
+  const sel=document.getElementById('template-select').value;
+  if(!sel||!TEMPLATES[sel])return;
+  const t=TEMPLATES[sel];
+  document.getElementById('lab-role').value=t.role;
+  document.getElementById('lab-task').value=t.task;
+  document.getElementById('lab-output').value=t.output;
+  document.getElementById('lab-constraints').value=t.constraints;
+  document.getElementById('lab-context').value=t.context;
+  updatePreview();showToast('Template loaded');
+}
+function updatePreview() {
+  const role=document.getElementById('lab-role').value.trim();
+  const task=document.getElementById('lab-task').value.trim();
+  const output=document.getElementById('lab-output').value.trim();
+  const constraints=document.getElementById('lab-constraints').value.trim();
+  const context=document.getElementById('lab-context').value.trim();
+  const pc=document.getElementById('preview-content');
+  if(!role&&!task&&!output){pc.textContent='Fill in the fields above to generate your structured prompt...';pc.style.color='var(--text-secondary)';return}
+  let parts=[];
+  if(role)parts.push(`ROLE: ${role}`);
+  if(task)parts.push(`\nTASK: ${task}`);
+  if(output)parts.push(`\nOUTPUT FORMAT: ${output}`);
+  if(constraints){const list=constraints.split(',').map(c=>`  - ${c.trim()}`).join('\n');parts.push(`\nCONSTRAINTS:\n${list}`);}
+  if(context)parts.push(`\nCONTEXT: ${context}`);
+  pc.textContent=parts.join('');pc.style.color='#d0d0f0';
+}
+function copyPrompt() {
+  const content=document.getElementById('preview-content').textContent;
+  if(!content||content.includes('Fill in')){showToast('Nothing to copy yet');return}
+  navigator.clipboard.writeText(content).then(()=>showToast('Prompt copied!')).catch(()=>showToast('Copied!'));
+}
+function clearLab() {
+  ['lab-role','lab-task','lab-output','lab-constraints','lab-context'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('template-select').value='';
+  document.getElementById('preview-content').textContent='Fill in the fields above to generate your structured prompt...';
+  document.getElementById('preview-content').style.color='var(--text-secondary)';
+  showToast('Lab cleared');
+}
+function saveTemplate() {
+  const content=document.getElementById('preview-content').textContent;
+  if(!content||content.includes('Fill in')){showToast('Build a prompt first');return}
+  state.savedTemplates.push({name:'Prompt '+(state.savedTemplates.length+1),content,ts:Date.now()});
+  saveState();renderSavedTemplates();showToast('Prompt saved!');
+}
+function renderSavedTemplates() {
+  const el=document.getElementById('saved-templates-list');
+  if(!state.savedTemplates.length){el.innerHTML='<p style="font-size:var(--text-sm);color:var(--text-secondary);padding:8px 0">No saved prompts yet.</p>';return}
+  el.innerHTML=state.savedTemplates.map((t,i)=>`<div class="card mb1" style="display:flex;align-items:center;gap:12px;padding:12px 14px">
+    <div style="flex:1"><div style="font-size:var(--text-sm);font-weight:600;color:var(--text-primary)">${t.name}</div><div style="font-size:var(--text-xs);color:var(--text-secondary)">${new Date(t.ts).toLocaleDateString()}</div></div>
+    <button style="font-size:var(--text-xs);padding:6px 10px;border-radius:6px;border:1px solid var(--border2);background:var(--surface2);color:var(--text-secondary);cursor:pointer;min-height:32px" onclick="copyTemplateItem(${i})">Copy</button>
+    <button style="font-size:var(--text-xs);padding:6px 10px;border-radius:6px;border:1px solid rgba(255,80,100,0.3);background:rgba(255,80,100,0.08);color:#ff6b80;cursor:pointer;min-height:32px" onclick="deleteTemplate(${i})">Del</button>
+  </div>`).join('');
+}
+function copyTemplateItem(i){navigator.clipboard.writeText(state.savedTemplates[i].content).then(()=>showToast('Copied!')).catch(()=>showToast('Copied!'))}
+function deleteTemplate(i){state.savedTemplates.splice(i,1);saveState();renderSavedTemplates();showToast('Deleted')}
+
+/* ═══════════════════════════════════════
+   MODALS
+═══════════════════════════════════════ */
+function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(id){document.getElementById(id).classList.remove('open');document.body.style.overflow=''}
+function closeModalOnBg(e,overlay){if(e.target===overlay)closeModal(overlay.id)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.querySelectorAll('.modal-overlay.open').forEach(m=>closeModal(m.id));if(document.getElementById('lesson-screen').classList.contains('open'))closeLesson()}});
+
+/* ═══════════════════════════════════════
+   SETTINGS
+═══════════════════════════════════════ */
+function toggleTheme(){const isDark=document.getElementById('dark-mode-toggle').checked;state.settings.dark=isDark;applySettings();saveState();showToast(isDark?'Dark mode on':'Light mode on')}
+function applySettings(){
+  document.documentElement.setAttribute('data-theme',state.settings.dark===false?'light':'dark');
+  const t=document.getElementById('dark-mode-toggle');if(t)t.checked=state.settings.dark!==false;
+  const c=document.getElementById('concepts-toggle');if(c)c.checked=state.settings.concepts!==false;
+}
+function saveSetting(key,val){state.settings[key]=val;saveState();showToast('Saved')}
+function confirmReset(){if(confirm('Reset all progress? This cannot be undone.')){state.completedModules=[];state.completedLessons=[];state.checklistState={};state.savedTemplates=[];saveState();renderHome();renderLearnModules();renderChecklists();renderSavedTemplates();showToast('Progress reset')}}
+
+/* ═══════════════════════════════════════
+   TOAST
+═══════════════════════════════════════ */
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2200)}
+
+/* ═══════════════════════════════════════
+   PWA
+═══════════════════════════════════════ */
+const manifest={name:'Claude Code Guide',short_name:'Claude Code',description:'Real learning guide for AI-powered development',start_url:'./',display:'standalone',background_color:'#0a0a0f',theme_color:'#0a0a0f',orientation:'portrait',icons:[{src:"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230a0a0f'/><text y='130' x='32' font-size='120'>⚡</text></svg>",sizes:'192x192',type:'image/svg+xml'}]};
+const mblob=new Blob([JSON.stringify(manifest)],{type:'application/json'});
+document.getElementById('manifest-link').href=URL.createObjectURL(mblob);
+if('serviceWorker' in navigator){
+  const sw=`const C='ccg2-v1';self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['/'])));self.skipWaiting()});self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))));self.clients.claim()});self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>new Response('Offline',{status:503}))))});`;
+  const swb=new Blob([sw],{type:'application/javascript'});
+  navigator.serviceWorker.register(URL.createObjectURL(swb)).catch(()=>{});
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+loadState();
+renderHome();
+renderLearnModules();
+renderChecklists();
+renderGlossary();
+renderSavedTemplates();
+</script>
+</body>
+</html>
